@@ -1,0 +1,9 @@
+{
+  "prov_missing.json": "PROV-001",
+  "prov_unknown_with_value.json": "PROV-002",
+  "prov_verified_no_second_check.json": "PROV-003",
+  "range_min_ge_max.json": "RNG-001",
+  "range_step_zero.json": "RNG-002",
+  "vehicle_bad_pi.json": "SCHEMA-001",
+  "vehicle_unknown_game.json": "SCHEMA-001"
+}

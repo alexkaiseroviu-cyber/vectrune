@@ -45,6 +45,9 @@ flowchart TD
 
 Critical path: P0 → P1 → P2 → P3 → P5 → P7 → P11 → P15.
 
+## Status update
+- Phase 2 (P2, P4) local scope complete: see `docs/phase-2/completion-report.md`. Started before Phase 1 entry items 1–3 closed, at the owner's direction.
+
 ## Phase 1 exit criteria (summary)
 Met or not is stated in `14-phase-1-completion-report.md`.
 

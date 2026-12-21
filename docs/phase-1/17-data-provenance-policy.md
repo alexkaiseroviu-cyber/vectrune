@@ -29,6 +29,7 @@ Status: **proposed policy**, to be adopted at P2. Every vehicle, upgrade, range,
 | `community_submission` | Submitted by a user, not yet checked | low |
 | `third_party_guide` | Value from a guide or tool | low; never used as a shipped value alone |
 | `derived_estimate` | Computed by a formula from other values | low unless calibrated (see `calibration`) |
+| `synthetic_test` | Invented values used only to exercise the validator. Never game data. | n/a; blocked from ship |
 | `calibration` | Fitted from in-game test data, with the test IDs | medium; high only with repeated tests and reported fit |
 
 ## Verification status enum
@@ -44,6 +45,12 @@ Status: **proposed policy**, to be adopted at P2. Every vehicle, upgrade, range,
 - **High**: verified in-game with a stored artifact, second-checked, same game version.
 - **Medium**: verified once, or an official statement that does not cover the specific car.
 - **Low**: community, third-party, or estimated.
+
+## Ship mode (implemented in `tools/validate_data.py --ship`)
+- Only `verified_in_game` and `verified_official` statuses may carry a shipped value.
+- `synthetic_test`, `third_party_guide`, `community_submission`, and `derived_estimate` source types are blocked.
+- Any unresolved `conflict_with` entry blocks the build.
+- Dev mode (default) accepts all statuses so that pipeline tests can run. It still enforces PROV-001/002/003 and the schema.
 
 ## Rules (enforced by the validator)
 1. No shipped value without a `source_id`, `game_version`, and `verification_status` other than `unknown`.

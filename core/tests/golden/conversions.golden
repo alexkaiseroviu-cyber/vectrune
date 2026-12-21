@@ -1,0 +1,11 @@
+# Hand-checked conversions from SI definitions and the constants in units.cpp.
+# Format: from to input expected
+lb kg 1 0.45359237
+psi kpa 1 6.894757293168
+bar kpa 2 200
+mph kmh 60 96.56064
+lbft nm 100 135.58179483314
+hp w 1 745.69987158227
+kw hp 1 1.3410220896
+in mm 1 25.4
+kmh ms 36 10

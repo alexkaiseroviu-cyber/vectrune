@@ -1,0 +1,39 @@
+cmake_minimum_required(VERSION 3.16)
+project(vectrune LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+option(VR_SANITIZE "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+
+add_library(vectrune_core
+  core/src/units.cpp
+  core/src/range.cpp
+  core/src/build_validation.cpp
+  core/src/value_result.cpp
+  core/src/abi.cpp
+)
+target_include_directories(vectrune_core PUBLIC core/include)
+target_compile_options(vectrune_core PRIVATE -Wall -Wextra -Wpedantic -Werror)
+
+if(VR_SANITIZE)
+  set(VR_SAN_FLAGS -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all)
+  target_compile_options(vectrune_core PRIVATE ${VR_SAN_FLAGS})
+  target_link_options(vectrune_core PUBLIC ${VR_SAN_FLAGS})
+endif()
+
+enable_testing()
+
+add_executable(vr_core_tests core/tests/test_core.cpp)
+target_link_libraries(vr_core_tests PRIVATE vectrune_core)
+target_compile_definitions(vr_core_tests PRIVATE VR_GOLDEN_DIR="${CMAKE_CURRENT_SOURCE_DIR}/core/tests/golden")
+target_compile_options(vr_core_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+
+add_executable(vr_abi_test core/tests/abi_test.c)
+target_link_libraries(vr_abi_test PRIVATE vectrune_core)
+set_target_properties(vr_abi_test PROPERTIES LINKER_LANGUAGE CXX)
+target_compile_options(vr_abi_test PRIVATE -Wall -Wextra -Wpedantic -Werror -std=c11)
+
+add_test(NAME core_tests COMMAND vr_core_tests)
+add_test(NAME abi_c11 COMMAND vr_abi_test)

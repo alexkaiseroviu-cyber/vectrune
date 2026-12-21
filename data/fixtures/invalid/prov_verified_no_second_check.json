@@ -1,0 +1,48 @@
+{
+  "record_type": "vehicle",
+  "schema_version": 1,
+  "revision": 1,
+  "vehicle_id": "bad-prov-03",
+  "game_id": "SYNTH_TEST",
+  "make": "SyntheticMake",
+  "model": "Test Car",
+  "model_year": 2000,
+  "car_class": 3,
+  "performance_index": 500,
+  "drivetrain": "RWD",
+  "stock": {
+    "weight_kg": {
+      "value": 1500,
+      "unit": "kg",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTH-001",
+          "source_type": "in_game_observation",
+          "source_date": "2026-12-22",
+          "game_id": "SYNTH_TEST",
+          "game_version": "synthetic-0",
+          "verification_status": "verified_in_game",
+          "confidence": "high",
+          "recorded_by": "team",
+          "second_check": null,
+          "revision": 1,
+          "notes": "SYNTHETIC test record. Not game data."
+        }
+      ]
+    },
+    "front_weight_pct": {
+      "value": null,
+      "unit": "percent",
+      "provenance": []
+    },
+    "power_w": {
+      "value": null,
+      "unit": "W",
+      "provenance": []
+    }
+  },
+  "upgrades": [
+    "race-brakes"
+  ],
+  "notes": "SYNTHETIC. Null power is intentional (unknown)."
+}

@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vectrune.local/schema/v1/upgrade.schema.json",
+  "title": "Upgrade record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_type",
+    "schema_version",
+    "revision",
+    "upgrade_id",
+    "game_id",
+    "name",
+    "category",
+    "provenance"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "upgrade"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "upgrade_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "game_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": [
+        "engine",
+        "drivetrain",
+        "transmission",
+        "tires",
+        "brakes",
+        "suspension",
+        "differential",
+        "aero",
+        "other"
+      ]
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/provenance"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "source_type",
+        "source_date",
+        "game_id",
+        "game_version",
+        "verification_status",
+        "confidence",
+        "recorded_by",
+        "revision"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "^SRC-[A-Z0-9-]+$"
+        },
+        "source_type": {
+          "enum": [
+            "official_document",
+            "in_game_observation",
+            "telemetry_capture",
+            "licensed_import",
+            "community_submission",
+            "third_party_guide",
+            "derived_estimate",
+            "calibration",
+            "synthetic_test"
+          ]
+        },
+        "source_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "game_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_]+$"
+        },
+        "game_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_status": {
+          "enum": [
+            "verified_in_game",
+            "verified_official",
+            "observed_unchecked",
+            "licensed_unverified",
+            "community_unverified",
+            "estimate",
+            "unknown"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "recorded_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "second_check": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "reviewer",
+            "date"
+          ],
+          "properties": {
+            "reviewer": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "conflict_with": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "cell": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/provenance"
+          }
+        }
+      }
+    }
+  }
+}
