@@ -1,0 +1,2 @@
+game_id,game_version,car_name,car_class_label,performance_index,drivetrain,upgrade_level_or_part,control_id,unit,observed_min,observed_max,observed_step,screenshot_min,screenshot_max,observer,observed_date,second_checker,second_check_date,notes
+FM2023,FILL_BUILD_LABEL,FILL_CAR,FILL_CLASS_LETTER,FILL_PI,RWD,race-anti-roll-bars,anti_roll_bar_front,abstract,,,,FILE_NAME,FILE_NAME,FILL_NAME,FILL_DATE,,,"Example row: leave blank values if not read; do not estimate"
