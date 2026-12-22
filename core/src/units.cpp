@@ -28,6 +28,7 @@ UnitInfo info(vr_unit u) {
         case VR_UNIT_W:    return {5, 1.0};
         case VR_UNIT_KW:   return {5, 1000.0};
         case VR_UNIT_HP:   return {5, 745.69987158227};
+        case VR_UNIT_RATIO: return {6, 1.0};
     }
     return {-1, 0.0};
 }

@@ -43,6 +43,18 @@ int main(void) {
     CHECK(vr_value_result_make(1400.0, VR_UNIT_KG, "mass", 7, VR_PROV_ESTIMATE, VR_CONF_LOW, &r) == VR_OK);
     CHECK(vr_value_result_make(1400.0, VR_UNIT_KG, "mass", 0, VR_PROV_ESTIMATE, VR_CONF_LOW, &r) == VR_ERR_NO_EXPLANATION);
 
+    {
+        vr_calibration cal;
+        vr_baseline_tune tune;
+        b.performance_index = 400; /* restore after the invalid-build check above */
+        CHECK(vr_calibration_placeholder(VR_DISC_ROAD_TRACK, &cal) == VR_OK);
+        CHECK(vr_baseline_tune_generate(&b, &cal, &tune) == VR_OK);
+        CHECK(fabs(tune.arb_front.value + tune.arb_rear.value - 1.0) < 1e-9);
+        CHECK(tune.diff_accel.reason_id != 0);
+        CHECK(tune.camber_rear.provenance_status == VR_PROV_ESTIMATE);
+        CHECK(vr_calibration_placeholder((vr_discipline)42, &cal) == VR_ERR_BAD_ARG);
+    }
+
     printf("abi tests (C11): %s (%d failures)\n", failures ? "FAILED" : "ok", failures);
     return failures ? 1 : 0;
 }

@@ -52,7 +52,8 @@ typedef enum vr_unit {
     VR_UNIT_LBFT,
     VR_UNIT_W,
     VR_UNIT_KW,
-    VR_UNIT_HP
+    VR_UNIT_HP,
+    VR_UNIT_RATIO /* dimensionless 0..1 share or lock; converts only with itself */
 } vr_unit;
 
 typedef enum vr_provenance_status {
@@ -107,6 +108,65 @@ typedef struct vr_value_result {
     char     setting_key[64];     /* game setting identifier, NUL-terminated */
 } vr_value_result;
 
+typedef enum vr_discipline {
+    VR_DISC_ROAD_TRACK = 0,
+    VR_DISC_TOUGE,
+    VR_DISC_DRAG,
+    VR_DISC_DRIFT,
+    VR_DISC_RALLY,
+    VR_DISC_OFFROAD
+} vr_discipline;
+
+/* Reason IDs reported by baseline values. Resolved to text by the app layer. */
+typedef enum vr_reason {
+    VR_REASON_NONE = 0,
+    VR_REASON_ARB = 1,
+    VR_REASON_SPRING = 2,
+    VR_REASON_DAMPING = 3,
+    VR_REASON_BRAKE = 4,
+    VR_REASON_DIFF = 5,
+    VR_REASON_CAMBER = 6
+} vr_reason;
+
+#define VR_CALIBRATION_VERSION 1u
+
+/*
+ * P5 SKELETON. Every field is a PLACEHOLDER coefficient: the struct encodes the
+ * structure of the model (axle-load-proportional shares trimmed by a bias),
+ * but no field is a verified game value. Absolute game settings must never be
+ * derived from these until the P3 data pilot supplies verified ranges.
+ */
+typedef struct vr_calibration {
+    uint32_t version;          /* must be VR_CALIBRATION_VERSION */
+    double arb_front_bias;     /* added to the load-proportional base share, then clamped */
+    double spring_front_bias;
+    double rebound_front_bias;
+    double bump_front_bias;
+    double brake_front_bias;
+    double camber_front_pos;   /* normalized 0..1 position on the camber scale */
+    double camber_rear_pos;
+    double diff_accel_lock;    /* normalized 0..1 */
+    double diff_decel_lock;
+} vr_calibration;
+
+/* Baseline tune: normalized shares and locks, not absolute game settings. */
+typedef struct vr_baseline_tune {
+    vr_value_result arb_front;
+    vr_value_result arb_rear;
+    vr_value_result spring_front;
+    vr_value_result spring_rear;
+    vr_value_result rebound_front;
+    vr_value_result rebound_rear;
+    vr_value_result bump_front;
+    vr_value_result bump_rear;
+    vr_value_result brake_front;
+    vr_value_result brake_rear;
+    vr_value_result diff_accel;
+    vr_value_result diff_decel;
+    vr_value_result camber_front;
+    vr_value_result camber_rear;
+} vr_baseline_tune;
+
 uint32_t    vr_abi_version(void);
 const char* vr_status_string(vr_status status);
 const char* vr_rule_id(uint32_t bit_index);
@@ -123,6 +183,13 @@ vr_status vr_validate_build(const vr_build* build, uint32_t* out_rule_mask);
 vr_status vr_value_result_make(double value, vr_unit unit, const char* setting_key,
                                uint32_t reason_id, vr_provenance_status provenance,
                                vr_confidence confidence, vr_value_result* out);
+
+/* PLACEHOLDER calibration per discipline. Provenance ESTIMATE, confidence LOW. */
+vr_status vr_calibration_placeholder(vr_discipline discipline, vr_calibration* out);
+
+/* Requires a valid build (rule mask 0). Output values are normalized shares. */
+vr_status vr_baseline_tune_generate(const vr_build* build, const vr_calibration* calib,
+                                     vr_baseline_tune* out);
 
 #ifdef __cplusplus
 }

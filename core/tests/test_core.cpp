@@ -26,6 +26,16 @@ int g_fail = 0;
         }                                                                           \
     } while (0)
 
+#define REQUIRE_OK(call)                                                          \
+    do {                                                                          \
+        const vr_status s_ = (call);                                              \
+        if (s_ != VR_OK) {                                                         \
+            ++g_fail;                                                              \
+            std::fprintf(stderr, "FAIL %s:%d: %s -> %s\n", __FILE__, __LINE__,    \
+                         #call, vr_status_string(s_));                             \
+        }                                                                         \
+    } while (0)
+
 const std::map<std::string, vr_unit> kUnits = {
     {"kg", VR_UNIT_KG}, {"lb", VR_UNIT_LB}, {"m", VR_UNIT_M}, {"mm", VR_UNIT_MM},
     {"in", VR_UNIT_IN}, {"kpa", VR_UNIT_KPA}, {"psi", VR_UNIT_PSI}, {"bar", VR_UNIT_BAR},
@@ -230,6 +240,133 @@ void test_determinism_1000_runs() {
     CHECK(first.size() == 16 * 16 * 40 * (1 + sizeof(double)));
 }
 
+void test_ratio_unit_is_isolated() {
+    double out = 0.0;
+    CHECK(vr_convert(0.5, VR_UNIT_RATIO, VR_UNIT_RATIO, &out) == VR_OK);
+    CHECK(out == 0.5);
+    CHECK(vr_convert(0.5, VR_UNIT_RATIO, VR_UNIT_KG, &out) == VR_ERR_UNIT);
+}
+
+void test_placeholder_calibration_shape() {
+    for (int d = 0; d <= 5; ++d) {
+        vr_calibration c{};
+        REQUIRE_OK(vr_calibration_placeholder(static_cast<vr_discipline>(d), &c));
+        CHECK(c.version == VR_CALIBRATION_VERSION);
+        CHECK(std::isfinite(c.arb_front_bias));
+        CHECK(c.camber_front_pos > 0 && c.camber_front_pos < 1);
+        CHECK(c.camber_rear_pos > 0 && c.camber_rear_pos < 1);
+        CHECK(c.diff_accel_lock > 0 && c.diff_accel_lock < 1);
+        CHECK(c.diff_decel_lock > 0 && c.diff_decel_lock < 1);
+    }
+    vr_calibration c{};
+    CHECK(vr_calibration_placeholder(static_cast<vr_discipline>(99), &c) == VR_ERR_BAD_ARG);
+    CHECK(vr_calibration_placeholder(VR_DISC_DRAG, nullptr) == VR_ERR_NULL_ARG);
+}
+
+void test_baseline_rejects_bad_input() {
+    vr_calibration c{};
+    REQUIRE_OK(vr_calibration_placeholder(VR_DISC_ROAD_TRACK, &c));
+    vr_baseline_tune t{};
+    vr_build b = valid_build();
+
+    vr_build bad = b;
+    bad.performance_index = 5;
+    CHECK(vr_baseline_tune_generate(&bad, &c, &t) == VR_ERR_INVALID_BUILD);
+    CHECK(vr_baseline_tune_generate(&b, &c, nullptr) == VR_ERR_NULL_ARG);
+    CHECK(vr_baseline_tune_generate(&b, nullptr, &t) == VR_ERR_NULL_ARG);
+    CHECK(vr_baseline_tune_generate(nullptr, &c, &t) == VR_ERR_NULL_ARG);
+
+    vr_calibration badc = c;
+    badc.version = 99;
+    CHECK(vr_baseline_tune_generate(&b, &badc, &t) == VR_ERR_BAD_ARG);
+    badc = c; badc.arb_front_bias = NAN;
+    CHECK(vr_baseline_tune_generate(&b, &badc, &t) == VR_ERR_BAD_ARG);
+    badc = c; badc.brake_front_bias = 0.9;  // bias beyond (-0.5, 0.5)
+    CHECK(vr_baseline_tune_generate(&b, &badc, &t) == VR_ERR_BAD_ARG);
+    badc = c; badc.camber_front_pos = 1.5;
+    CHECK(vr_baseline_tune_generate(&b, &badc, &t) == VR_ERR_BAD_ARG);
+    badc = c; badc.diff_decel_lock = -0.1;
+    CHECK(vr_baseline_tune_generate(&b, &badc, &t) == VR_ERR_BAD_ARG);
+}
+
+void test_baseline_every_value_explained() {
+    vr_calibration c{};
+    REQUIRE_OK(vr_calibration_placeholder(VR_DISC_DRIFT, &c));
+    vr_build b = valid_build();
+    vr_baseline_tune t;
+    REQUIRE_OK(vr_baseline_tune_generate(&b, &c, &t));
+
+    const vr_value_result* all[] = {
+        &t.arb_front, &t.arb_rear, &t.spring_front, &t.spring_rear,
+        &t.rebound_front, &t.rebound_rear, &t.bump_front, &t.bump_rear,
+        &t.brake_front, &t.brake_rear, &t.diff_accel, &t.diff_decel,
+        &t.camber_front, &t.camber_rear,
+    };
+    for (const vr_value_result* v : all) {
+        CHECK(v != nullptr);
+        CHECK(v->reason_id != VR_REASON_NONE);
+        CHECK(v->provenance_status == VR_PROV_ESTIMATE);
+        CHECK(v->confidence == VR_CONF_LOW);
+        CHECK(v->unit == VR_UNIT_RATIO);
+        CHECK(v->value > 0.0 && v->value < 1.0);
+        CHECK(std::strlen(v->setting_key) > 0);
+    }
+
+    const std::pair<const vr_value_result*, const vr_value_result*> pairs[] = {
+        {&t.arb_front, &t.arb_rear}, {&t.spring_front, &t.spring_rear},
+        {&t.rebound_front, &t.rebound_rear}, {&t.bump_front, &t.bump_rear},
+        {&t.brake_front, &t.brake_rear},
+    };
+    for (const auto& pr : pairs) {
+        CHECK(std::fabs(pr.first->value + pr.second->value - 1.0) < 1e-9);
+    }
+
+    CHECK(t.arb_front.reason_id == VR_REASON_ARB);
+    CHECK(t.spring_front.reason_id == VR_REASON_SPRING);
+    CHECK(t.rebound_front.reason_id == VR_REASON_DAMPING);
+    CHECK(t.bump_front.reason_id == VR_REASON_DAMPING);
+    CHECK(t.brake_front.reason_id == VR_REASON_BRAKE);
+    CHECK(t.diff_accel.reason_id == VR_REASON_DIFF);
+    CHECK(t.camber_front.reason_id == VR_REASON_CAMBER);
+    CHECK(std::strcmp(t.arb_front.setting_key, "arb.front") == 0);
+}
+
+void test_baseline_follows_weight_distribution() {
+    vr_calibration c{};
+    REQUIRE_OK(vr_calibration_placeholder(VR_DISC_ROAD_TRACK, &c));
+    vr_build b = valid_build();
+    b.front_weight_pct = 40.0;
+    vr_baseline_tune t40;
+    REQUIRE_OK(vr_baseline_tune_generate(&b, &c, &t40));
+    b.front_weight_pct = 60.0;
+    vr_baseline_tune t60;
+    REQUIRE_OK(vr_baseline_tune_generate(&b, &c, &t60));
+
+    CHECK(t60.spring_front.value > t40.spring_front.value);
+    CHECK(t60.arb_front.value > t40.arb_front.value);
+    CHECK(t60.brake_front.value > t40.brake_front.value);
+    // Clamping keeps both axles meaningful at weight extremes.
+    CHECK(t40.arb_rear.value >= 0.02 && t40.arb_rear.value <= 0.98);
+    CHECK(t60.arb_front.value >= 0.02 && t60.arb_front.value <= 0.98);
+}
+
+void test_baseline_determinism_500_runs() {
+    vr_calibration c{};
+    REQUIRE_OK(vr_calibration_placeholder(VR_DISC_TOUGE, &c));
+    vr_build b = valid_build();
+    vr_baseline_tune first;
+    REQUIRE_OK(vr_baseline_tune_generate(&b, &c, &first));
+    int mismatches = 0;
+    for (int run = 0; run < 500; ++run) {
+        vr_baseline_tune again;
+        if (vr_baseline_tune_generate(&b, &c, &again) != VR_OK ||
+            std::memcmp(&first, &again, sizeof(first)) != 0) {
+            ++mismatches;
+        }
+    }
+    CHECK(mismatches == 0);
+}
+
 }  // namespace
 
 int main() {
@@ -244,6 +381,12 @@ int main() {
     test_build_null_args();
     test_value_result_requires_explanation();
     test_determinism_1000_runs();
+    test_ratio_unit_is_isolated();
+    test_placeholder_calibration_shape();
+    test_baseline_rejects_bad_input();
+    test_baseline_every_value_explained();
+    test_baseline_follows_weight_distribution();
+    test_baseline_determinism_500_runs();
     std::printf("core tests: %d passed, %d failed\n", g_pass, g_fail);
     return g_fail == 0 ? 0 : 1;
 }

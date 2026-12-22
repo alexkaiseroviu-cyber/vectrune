@@ -12,6 +12,7 @@ add_library(vectrune_core
   core/src/range.cpp
   core/src/build_validation.cpp
   core/src/value_result.cpp
+  core/src/baseline.cpp
   core/src/abi.cpp
 )
 target_include_directories(vectrune_core PUBLIC core/include)
