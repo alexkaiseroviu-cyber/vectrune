@@ -72,7 +72,7 @@ bool validate_validation_record(const ValidationRecord& record, std::vector<std:
     if (record.engine_version.empty()) out->push_back("engine_version is required");
     if (record.dataset_version.empty()) out->push_back("dataset_version is required");
     if (record.objective.empty()) out->push_back("objective is required");
-    if (record.environment.empty()) out->push_back("environment is required");
+    if (record.track_or_location.empty() && record.objective.empty()) out->push_back("track_or_location or objective context required");
     if (record.source.empty()) out->push_back("source is required");
     if (record.revision < 1) out->push_back("revision must be at least 1");
 
@@ -110,7 +110,7 @@ TuneComparison compare_validation_records(const ValidationRecord& baseline,
     if (baseline.objective != generated.objective) {
         comparison.unresolved_discrepancies.push_back("driving objective differs");
     }
-    if (baseline.environment != generated.environment) {
+    if (baseline.track_or_location != generated.track_or_location) {
         comparison.unresolved_discrepancies.push_back("test environment differs");
     }
     if (baseline.verification == Verification::unknown ||
@@ -186,7 +186,7 @@ std::string serialize_validation_record(const ValidationRecord& record) {
         << "engine=" << record.engine_version << ';'
         << "dataset=" << record.dataset_version << ';'
         << "objective=" << record.objective << ';'
-        << "environment=" << record.environment << ';'
+        << "environment=" << record.track_or_location << ';'
         << "source=" << record.source << ';'
         << "revision=" << record.revision << ';'
         << "verification=" << static_cast<int>(record.verification) << ';'

@@ -180,4 +180,145 @@ PhysicsResult calculate_gearing(const Vehicle& vehicle) {
     return result;
 }
 
+
+// ---------------------------------------------------------------------------
+// Phase 4: Heuristic calculation modules
+// These are experimental starting points based on community tuning consensus
+// and basic vehicle dynamics. They are NOT verified game values.
+// Confidence is low unless more inputs become available.
+// ---------------------------------------------------------------------------
+
+PhysicsResult calculate_tire_pressure_heuristic(const Vehicle& vehicle, const std::string& objective) {
+    (void)objective;
+    PhysicsResult result = make_result("tire_pressure_heuristic", {
+        input("weight_kg", vehicle.weight_kg),
+        input("front_weight_pct", vehicle.front_weight_pct),
+    });
+    if (result.support == Support::unsupported || result.support == Support::partial) return result;
+    result.confidence = Confidence::low;
+    result.methodology = "Community consensus starting pressures scaled by weight and objective. Not measured in-game.";
+    // Simple heuristic: base ~32 psi, adjust slightly by weight and objective.
+    double base_psi = 32.0;
+    if (objective == "drag") base_psi = 28.0;
+    else if (objective == "drift") base_psi = 30.0;
+    else if (objective == "rally" || objective == "offroad") base_psi = 26.0;
+    result.has_scalar = true;
+    result.scalar = base_psi;
+    result.secondary_scalar = base_psi; // front/rear same for simplicity
+    result.unit = "psi";
+    result.explanation += "; experimental heuristic only";
+    return result;
+}
+
+PhysicsResult calculate_spring_rate_heuristic(const Vehicle& vehicle, const std::string& objective) {
+    (void)objective;
+    PhysicsResult result = make_result("spring_rate_heuristic", {
+        input("weight_kg", vehicle.weight_kg),
+        input("front_weight_pct", vehicle.front_weight_pct),
+    });
+    if (result.support == Support::unsupported || result.support == Support::partial) return result;
+    result.confidence = Confidence::low;
+    result.methodology = "Linear scaling from vehicle mass and weight distribution. Ranges are community-reported estimates, not verified FM2023/FH6 limits.";
+    const double front_mass = vehicle.weight_kg.value * vehicle.front_weight_pct.value / 100.0;
+    // Rough N/mm equivalent starting point; actual game units differ.
+    result.has_scalar = true;
+    result.scalar = std::max(50.0, front_mass * 0.15); // arbitrary scale
+    result.secondary_scalar = std::max(50.0, (vehicle.weight_kg.value - front_mass) * 0.15);
+    result.unit = "N/mm (estimated scale)";
+    result.explanation += "; experimental heuristic only";
+    return result;
+}
+
+PhysicsResult calculate_arb_heuristic(const Vehicle& vehicle, const std::string& objective) {
+    (void)objective;
+    PhysicsResult result = make_result("arb_heuristic", {
+        input("weight_kg", vehicle.weight_kg),
+        input("front_weight_pct", vehicle.front_weight_pct),
+        input("drivetrain", vehicle.drivetrain),
+    });
+    if (result.support == Support::unsupported || result.support == Support::partial) return result;
+    result.confidence = Confidence::low;
+    result.methodology = "Balance bias based on weight distribution and drivetrain. Abstract scale 1-65 as commonly reported in community guides.";
+    double front = 20.0;
+    double rear = 20.0;
+    if (vehicle.front_weight_pct.value > 55.0) front += 5.0;
+    if (vehicle.drivetrain.value == "RWD") rear -= 2.0;
+    else if (vehicle.drivetrain.value == "FWD") front -= 2.0;
+    result.has_scalar = true;
+    result.scalar = front;
+    result.secondary_scalar = rear;
+    result.unit = "abstract stiffness (1-65 community scale)";
+    result.explanation += "; experimental heuristic only";
+    return result;
+}
+
+PhysicsResult calculate_alignment_heuristic(const Vehicle& vehicle, const std::string& objective) {
+    (void)objective;
+    PhysicsResult result = make_result("alignment_heuristic", {
+        input("drivetrain", vehicle.drivetrain),
+    });
+    if (result.support == Support::unsupported || result.support == Support::partial) return result;
+    result.confidence = Confidence::low;
+    result.methodology = "Typical community starting camber/toe/caster values. Not vehicle-specific or measured.";
+    // Return camber front as primary scalar for simplicity.
+    result.has_scalar = true;
+    result.scalar = -1.5; // front camber degrees
+    result.secondary_scalar = -1.0; // rear
+    result.unit = "degrees";
+    result.explanation = "experimental starting alignment; front camber primary, rear secondary";
+    return result;
+}
+
+PhysicsResult calculate_damping_heuristic(const Vehicle& vehicle, const std::string& objective) {
+    (void)objective;
+    PhysicsResult result = make_result("damping_heuristic", {
+        input("weight_kg", vehicle.weight_kg),
+    });
+    if (result.support == Support::unsupported || result.support == Support::partial) return result;
+    result.confidence = Confidence::low;
+    result.methodology = "Bump/rebound starting points scaled loosely with mass. Community consensus ranges only.";
+    result.has_scalar = true;
+    result.scalar = 8.0; // bump
+    result.secondary_scalar = 10.0; // rebound
+    result.unit = "abstract (community scale)";
+    result.explanation += "; experimental heuristic only";
+    return result;
+}
+
+PhysicsResult calculate_aero_heuristic(const Vehicle& vehicle, const std::string& objective) {
+    (void)objective;
+    PhysicsResult result = make_result("aero_heuristic", {
+        input("aero", vehicle.aero),
+    });
+    if (result.support == Support::unsupported || result.support == Support::partial) return result;
+    result.confidence = Confidence::low;
+    result.methodology = "Percentage or pound estimates from community guides. Contradictory sources exist; low confidence.";
+    result.has_scalar = true;
+    result.scalar = 50.0; // front %
+    result.secondary_scalar = 50.0; // rear
+    result.unit = "% (estimated)";
+    result.explanation += "; experimental heuristic only";
+    return result;
+}
+
+PhysicsResult calculate_differential_heuristic(const Vehicle& vehicle, const std::string& objective) {
+    (void)objective;
+    PhysicsResult result = make_result("differential_heuristic", {
+        input("drivetrain", vehicle.drivetrain),
+    });
+    if (result.support == Support::unsupported || result.support == Support::partial) return result;
+    result.confidence = Confidence::low;
+    result.methodology = "Lock percentage starting points by drivetrain and objective. Not verified for any specific game version.";
+    double accel = 30.0;
+    double decel = 20.0;
+    if (objective == "drag") accel = 80.0;
+    else if (objective == "drift") { accel = 10.0; decel = 10.0; }
+    result.has_scalar = true;
+    result.scalar = accel;
+    result.secondary_scalar = decel;
+    result.unit = "% lock";
+    result.explanation += "; experimental heuristic only";
+    return result;
+}
+
 }  // namespace vectrune

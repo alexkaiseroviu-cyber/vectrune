@@ -1,4 +1,5 @@
 // Minimal dependency-free test runner. Each CHECK failure is reported with file and line.
+#include "vectrune/calculations.hpp"
 #include "vectrune/vectrune.h"
 
 #include <cmath>
@@ -368,6 +369,25 @@ void test_baseline_determinism_500_runs() {
 }
 
 }  // namespace
+
+void test_phase4_heuristics() {
+  vectrune::Vehicle v;
+  v.weight_kg.present = true;
+  v.weight_kg.value = 1400.0;
+  v.weight_kg.verification = vectrune::Verification::estimate;
+  v.front_weight_pct.present = true;
+  v.front_weight_pct.value = 55.0;
+  v.front_weight_pct.verification = vectrune::Verification::estimate;
+  v.drivetrain.present = true;
+  v.drivetrain.value = "RWD";
+  v.drivetrain.verification = vectrune::Verification::estimate;
+  auto tire = calculate_tire_pressure_heuristic(v, "circuit");
+  CHECK(tire.support == vectrune::Support::estimated);
+  CHECK(tire.confidence == vectrune::Confidence::low);
+  auto spring = calculate_spring_rate_heuristic(v, "circuit");
+  CHECK(spring.support == vectrune::Support::estimated);
+  ++g_pass;
+}
 
 int main() {
     test_abi_version();

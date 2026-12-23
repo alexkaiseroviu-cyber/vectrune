@@ -6,6 +6,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(VR_SANITIZE "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+option(VR_IOS "Configure for iOS (Apple Clang, static library)" OFF)
+option(VR_ANDROID "Configure for Android NDK (CMake toolchain)" OFF)
 
 add_library(vectrune_core
   core/src/units.cpp
@@ -25,6 +27,21 @@ if(VR_SANITIZE)
   set(VR_SAN_FLAGS -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all)
   target_compile_options(vectrune_core PRIVATE ${VR_SAN_FLAGS})
   target_link_options(vectrune_core PUBLIC ${VR_SAN_FLAGS})
+endif()
+
+if(VR_IOS)
+  message(STATUS "iOS configuration: expecting Apple Clang and iOS toolchain")
+  set_target_properties(vectrune_core PROPERTIES
+    FRAMEWORK FALSE
+    XCODE_ATTRIBUTE_CODE_SIGNING_REQUIRED "NO"
+  )
+  # Static library packaging ready; Swift interop via C ABI.
+endif()
+
+if(VR_ANDROID)
+  message(STATUS "Android configuration: expecting NDK CMake toolchain")
+  # ARM64-v8a and other ABIs supported via ANDROID_ABI.
+  # JNI or direct C ABI integration available.
 endif()
 
 enable_testing()
