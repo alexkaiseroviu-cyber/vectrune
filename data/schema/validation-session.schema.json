@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vectrune.local/schema/v1/validation-session.schema.json",
+  "title": "Empirical validation session",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record_type", "test_id", "game_id", "game_version", "vehicle_id", "objective", "status"],
+  "properties": {
+    "record_type": { "const": "validation_session" },
+    "test_id": { "type": "string", "minLength": 1 },
+    "game_id": { "type": "string" },
+    "game_version": { "type": ["string", "null"] },
+    "vehicle_id": { "type": "string" },
+    "engine_version": { "type": ["string", "null"] },
+    "installed_upgrades": { "type": "array", "items": { "type": "string" } },
+    "objective": { "type": "string" },
+    "track_or_location": { "type": ["string", "null"] },
+    "baseline_observed": { "type": "boolean" },
+    "proposed_applied": { "type": "boolean" },
+    "result_improved": { "type": ["boolean", "null"] },
+    "status": { "enum": ["awaiting_session", "recorded", "second_checked"] },
+    "verification": { "enum": ["unknown", "community_unverified", "observed_unchecked", "independently_verified"] },
+    "notes": { "type": ["string", "null"] }
+  }
+}

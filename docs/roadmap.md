@@ -1,6 +1,6 @@
 # Vectrune Development Roadmap
 
-Status: **implementation branch has engine, community pilot, and browser shell; P3 verified-data exit is not met. See docs/phase-3/progress-report.md.**
+Status: **P3 verified-data exit is not met (0 verified). P5 calculation readiness is documented; no calculation is release eligible. See docs/phase-5/engineering-status.md.**
 Sizes (S/M/L) are relative effort, not calendar dates. Dates should be set only after Phase 1 evidence is in.
 
 ## Principles
