@@ -1,38 +1,38 @@
 # Phase 3 — 20-vehicle candidate list
 
-These are collection targets, not verified records.  
-Do not import them as verified. The current dataset remains the 6 community-unverified vehicles.
+Collection targets, not verified records.  
+Aligned to cars present in the FM23Data community catalog.  
+Cars named in an earlier draft that are not in that catalog were replaced.
 
-Selection goals: drivetrain coverage, class spread, and useful tuning contrast.  
-Evidence class: planning assumption until captured in-game.
+| # | vehicle_id | Why | Capture record |
+|---|---|---|---|
+| 1 | 2020-chevrolet-corvette-stingray-coupe | Mid-engine RWD | yes |
+| 2 | 2022-mazda-mx-5-miata-rf | Light RWD | yes |
+| 3 | 2021-bmw-m4-competition-coup | GT RWD | yes |
+| 4 | 2018-honda-civic-type-r | FWD hot hatch | yes |
+| 5 | 2022-acura-nsx-type-s | AWD hybrid | yes |
+| 6 | 2023-porsche-911-turbo-s | High-PI AWD | yes |
+| 7 | 2024-ford-mustang-gt | Muscle RWD (2019 GT not in catalog) | yes |
+| 8 | 2020-toyota-gr-supra | Sports coupe | yes |
+| 9 | 2017-nissan-gt-r-r35 | AWD performance | yes |
+| 10 | 2021-audi-rs-6-avant | AWD wagon | yes |
+| 11 | 2021-volkswagen-golf-r | AWD hot hatch (2019 not in catalog) | yes |
+| 12 | 2015-subaru-wrx-sti | AWD (2022 WRX not in catalog) | yes |
+| 13 | 2020-mercedes-amg-gt-black-series | High downforce (catalog year is 2020) | yes |
+| 14 | 2019-ferrari-488-pista | Mid-engine exotic | yes |
+| 15 | 2020-lamborghini-hurac-n-evo | Exotic AWD | yes |
+| 16 | 2016-dodge-viper-acr | Extreme RWD (2015 Viper not in catalog) | yes |
+| 17 | 2022-toyota-gr86 | Entry sports | yes |
 
-| # | Candidate | Drivetrain | Why | In current pilot |
-|---|---|---|---|---|
-| 1 | 2020 Chevrolet Corvette Stingray Coupe | RWD | Mid-engine sports | Yes |
-| 2 | 2022 Mazda MX-5 Miata RF | RWD | Light roadster | Yes |
-| 3 | 2021 BMW M4 Competition | RWD | GT | Yes |
-| 4 | 2018 Honda Civic Type R | FWD | Hot hatch | Yes |
-| 5 | 2022 Acura NSX Type S | AWD | Hybrid supercar | Yes |
-| 6 | 2023 Porsche 911 Turbo S | AWD | High-PI AWD | Yes |
-| 7 | 2019 Ford Mustang GT | RWD | Muscle | No |
-| 8 | 2020 Toyota GR Supra | RWD | Sports coupe | No |
-| 9 | 2017 Nissan GT-R | AWD | AWD performance | No |
-| 10 | 2021 Audi RS 6 Avant | AWD | Wagon / AWD | No |
-| 11 | 2019 Volkswagen Golf R | AWD | Hot hatch AWD | No |
-| 12 | 2022 Subaru WRX | AWD | Rally-adjacent | No |
-| 13 | 2018 Honda Civic Si | FWD | Lower-PI FWD | No |
-| 14 | 2020 Ford Fiesta ST | FWD | Light FWD | No |
-| 15 | 2016 Mazda MX-5 | RWD | Earlier Miata | No |
-| 16 | 2021 Mercedes-AMG GT Black Series | RWD | High downforce | No |
-| 17 | 2019 Ferrari 488 Pista | RWD | Mid-engine exotic | No |
-| 18 | 2020 Lamborghini Huracán EVO | AWD | Exotic AWD | No |
-| 19 | 2015 Dodge Viper | RWD | Front-mid extreme | No |
-| 20 | 2022 Toyota GR86 | RWD | Entry sports | No |
+Not in the community catalog, so not listed as candidates:
+- 2018 Honda Civic Si
+- 2020 Ford Fiesta ST
 
 ## Status
 
 - Verified records: 0
-- Community-unverified records: 6
-- Remaining collection: 14 new candidates plus second-check of the existing 6
+- Community-unverified pilot: 6
+- Capture templates: see `data/capture/records/`
+- Roadmap exit (20 verified, second-person sample of 5): **not met**
 
-Roadmap exit (20 verified, second-person sample of 5) is **not met**.
+Capture these in-game. Do not estimate missing fields.

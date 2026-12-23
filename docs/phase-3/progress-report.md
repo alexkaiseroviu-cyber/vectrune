@@ -50,3 +50,10 @@ Still blocked on a real game session.
 - `tools/validate_capture_record.py` rejects incomplete records and any record without a confirmed second check.
 - Operator sheet: `docs/phase-3/capture-operator-sheet.md`.
 - Still blocked on a real game session. Zero verified vehicles.
+
+## Candidate alignment (7293601 follow-up)
+
+- Capture templates expanded for catalog-matched candidates.
+- Candidate list corrected to cars that exist in FM23Data.
+- Civic Si and Fiesta ST are not in the community catalog and were not invented.
+- Verified vehicles: 0. Exit criterion not met.
