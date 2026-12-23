@@ -1,6 +1,6 @@
 # Vectrune Development Roadmap
 
-Status: **core/data infrastructure exists; verified game data, validation lab, and app remain pending.**
+Status: **implementation branch has engine, community pilot, and browser shell; P3 verified-data exit is not met. See docs/phase-3/progress-report.md.**
 Sizes (S/M/L) are relative effort, not calendar dates. Dates should be set only after Phase 1 evidence is in.
 
 ## Principles
