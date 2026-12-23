@@ -1,0 +1,664 @@
+{
+  "record_type": "vehicle",
+  "schema_version": 1,
+  "revision": 1,
+  "vehicle_id": "synth-car-full",
+  "game_id": "SYNTH_TEST",
+  "make": "SyntheticMake",
+  "model": "Full Test Car",
+  "model_year": 2000,
+  "car_class": 3,
+  "performance_index": 500,
+  "drivetrain": "RWD",
+  "stock": {
+    "weight_kg": {
+      "value": 1500,
+      "unit": "kg",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTH-001",
+          "source_type": "synthetic_test",
+          "source_date": "2026-12-22",
+          "game_id": "SYNTH_TEST",
+          "game_version": "synthetic-0",
+          "verification_status": "estimate",
+          "confidence": "low",
+          "recorded_by": "team",
+          "second_check": null,
+          "revision": 1,
+          "notes": "SYNTHETIC test record. Not game data."
+        }
+      ]
+    },
+    "front_weight_pct": {
+      "value": 52.0,
+      "unit": "percent",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTH-001",
+          "source_type": "synthetic_test",
+          "source_date": "2026-12-22",
+          "game_id": "SYNTH_TEST",
+          "game_version": "synthetic-0",
+          "verification_status": "estimate",
+          "confidence": "low",
+          "recorded_by": "team",
+          "second_check": null,
+          "revision": 1,
+          "notes": "SYNTHETIC test record. Not game data."
+        }
+      ]
+    },
+    "power_w": {
+      "value": 250000,
+      "unit": "W",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTH-001",
+          "source_type": "synthetic_test",
+          "source_date": "2026-12-22",
+          "game_id": "SYNTH_TEST",
+          "game_version": "synthetic-0",
+          "verification_status": "estimate",
+          "confidence": "low",
+          "recorded_by": "team",
+          "second_check": null,
+          "revision": 1,
+          "notes": "SYNTHETIC test record. Not game data."
+        }
+      ]
+    }
+  },
+  "engine_type": {
+    "value": "V6",
+    "unit": "text",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "displacement_l": {
+    "value": 3.0,
+    "unit": "L",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "aspiration": {
+    "value": "turbo",
+    "unit": "text",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "torque_nm": {
+    "value": 400,
+    "unit": "Nm",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "redline_rpm": {
+    "value": 7000,
+    "unit": "rpm",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "wheelbase_m": {
+    "value": 2.8,
+    "unit": "m",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "front_track_m": {
+    "value": 1.6,
+    "unit": "m",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "rear_track_m": {
+    "value": 1.6,
+    "unit": "m",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "tire_diameter_m": {
+    "value": 0.65,
+    "unit": "m",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "final_drive_ratio": {
+    "value": 3.5,
+    "unit": "ratio",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "front_tire_size": {
+    "value": "245/35R19",
+    "unit": "text",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "rear_tire_size": {
+    "value": "265/35R19",
+    "unit": "text",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "front_tire_compound": {
+    "value": "sport",
+    "unit": "text",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "rear_tire_compound": {
+    "value": "sport",
+    "unit": "text",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "gear_count": {
+    "value": 6,
+    "unit": "count",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "gear_ratios": [
+    {
+      "value": 3.2,
+      "unit": "ratio",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTH-001",
+          "source_type": "synthetic_test",
+          "source_date": "2026-12-22",
+          "game_id": "SYNTH_TEST",
+          "game_version": "synthetic-0",
+          "verification_status": "estimate",
+          "confidence": "low",
+          "recorded_by": "team",
+          "second_check": null,
+          "revision": 1,
+          "notes": "SYNTHETIC test record. Not game data."
+        }
+      ]
+    },
+    {
+      "value": 2.1,
+      "unit": "ratio",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTH-001",
+          "source_type": "synthetic_test",
+          "source_date": "2026-12-22",
+          "game_id": "SYNTH_TEST",
+          "game_version": "synthetic-0",
+          "verification_status": "estimate",
+          "confidence": "low",
+          "recorded_by": "team",
+          "second_check": null,
+          "revision": 1,
+          "notes": "SYNTHETIC test record. Not game data."
+        }
+      ]
+    },
+    {
+      "value": 1.5,
+      "unit": "ratio",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTH-001",
+          "source_type": "synthetic_test",
+          "source_date": "2026-12-22",
+          "game_id": "SYNTH_TEST",
+          "game_version": "synthetic-0",
+          "verification_status": "estimate",
+          "confidence": "low",
+          "recorded_by": "team",
+          "second_check": null,
+          "revision": 1,
+          "notes": "SYNTHETIC test record. Not game data."
+        }
+      ]
+    },
+    {
+      "value": 1.2,
+      "unit": "ratio",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTH-001",
+          "source_type": "synthetic_test",
+          "source_date": "2026-12-22",
+          "game_id": "SYNTH_TEST",
+          "game_version": "synthetic-0",
+          "verification_status": "estimate",
+          "confidence": "low",
+          "recorded_by": "team",
+          "second_check": null,
+          "revision": 1,
+          "notes": "SYNTHETIC test record. Not game data."
+        }
+      ]
+    },
+    {
+      "value": 1.0,
+      "unit": "ratio",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTH-001",
+          "source_type": "synthetic_test",
+          "source_date": "2026-12-22",
+          "game_id": "SYNTH_TEST",
+          "game_version": "synthetic-0",
+          "verification_status": "estimate",
+          "confidence": "low",
+          "recorded_by": "team",
+          "second_check": null,
+          "revision": 1,
+          "notes": "SYNTHETIC test record. Not game data."
+        }
+      ]
+    },
+    {
+      "value": 0.8,
+      "unit": "ratio",
+      "provenance": [
+        {
+          "source_id": "SRC-SYNTH-001",
+          "source_type": "synthetic_test",
+          "source_date": "2026-12-22",
+          "game_id": "SYNTH_TEST",
+          "game_version": "synthetic-0",
+          "verification_status": "estimate",
+          "confidence": "low",
+          "recorded_by": "team",
+          "second_check": null,
+          "revision": 1,
+          "notes": "SYNTHETIC test record. Not game data."
+        }
+      ]
+    }
+  ],
+  "gearbox": {
+    "value": "automatic",
+    "unit": "text",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "differential": {
+    "value": "open",
+    "unit": "text",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "suspension": {
+    "value": "stock",
+    "unit": "text",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "brakes": {
+    "value": "stock",
+    "unit": "text",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "aero": {
+    "value": "stock",
+    "unit": "text",
+    "provenance": [
+      {
+        "source_id": "SRC-SYNTH-001",
+        "source_type": "synthetic_test",
+        "source_date": "2026-12-22",
+        "game_id": "SYNTH_TEST",
+        "game_version": "synthetic-0",
+        "verification_status": "estimate",
+        "confidence": "low",
+        "recorded_by": "team",
+        "second_check": null,
+        "revision": 1,
+        "notes": "SYNTHETIC test record. Not game data."
+      }
+    ]
+  },
+  "power_curve": [
+    {
+      "rpm": 6000,
+      "value": {
+        "value": 250000,
+        "unit": "W",
+        "provenance": [
+          {
+            "source_id": "SRC-SYNTH-001",
+            "source_type": "synthetic_test",
+            "source_date": "2026-12-22",
+            "game_id": "SYNTH_TEST",
+            "game_version": "synthetic-0",
+            "verification_status": "estimate",
+            "confidence": "low",
+            "recorded_by": "team",
+            "second_check": null,
+            "revision": 1,
+            "notes": "SYNTHETIC test record. Not game data."
+          }
+        ]
+      }
+    },
+    {
+      "rpm": 7000,
+      "value": {
+        "value": 260000,
+        "unit": "W",
+        "provenance": [
+          {
+            "source_id": "SRC-SYNTH-001",
+            "source_type": "synthetic_test",
+            "source_date": "2026-12-22",
+            "game_id": "SYNTH_TEST",
+            "game_version": "synthetic-0",
+            "verification_status": "estimate",
+            "confidence": "low",
+            "recorded_by": "team",
+            "second_check": null,
+            "revision": 1,
+            "notes": "SYNTHETIC test record. Not game data."
+          }
+        ]
+      }
+    }
+  ],
+  "torque_curve": [
+    {
+      "rpm": 6000,
+      "value": {
+        "value": 400,
+        "unit": "Nm",
+        "provenance": [
+          {
+            "source_id": "SRC-SYNTH-001",
+            "source_type": "synthetic_test",
+            "source_date": "2026-12-22",
+            "game_id": "SYNTH_TEST",
+            "game_version": "synthetic-0",
+            "verification_status": "estimate",
+            "confidence": "low",
+            "recorded_by": "team",
+            "second_check": null,
+            "revision": 1,
+            "notes": "SYNTHETIC test record. Not game data."
+          }
+        ]
+      }
+    },
+    {
+      "rpm": 7000,
+      "value": {
+        "value": 420,
+        "unit": "Nm",
+        "provenance": [
+          {
+            "source_id": "SRC-SYNTH-001",
+            "source_type": "synthetic_test",
+            "source_date": "2026-12-22",
+            "game_id": "SYNTH_TEST",
+            "game_version": "synthetic-0",
+            "verification_status": "estimate",
+            "confidence": "low",
+            "recorded_by": "team",
+            "second_check": null,
+            "revision": 1,
+            "notes": "SYNTHETIC test record. Not game data."
+          }
+        ]
+      }
+    }
+  ],
+  "upgrades": [
+    "race-tires"
+  ],
+  "notes": "SYNTHETIC extended catalog fixture. Not game data."
+}
