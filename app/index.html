@@ -3,113 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#09090B">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Vectrune</title>
-<style>
-:root{--bg:#09090B;--s:#111216;--s2:#191B20;--el:#22252B;--t:#F4F5F7;--t2:#A1A5AE;--tm:#707680;--b:#30333A;--a:#E53935;--ok:#35C77A;--w:#F4A340;--e:#EF4444;--st:env(safe-area-inset-top,0);--sb:env(safe-area-inset-bottom,0)}
-*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--t);font:-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
-.app{height:100%;display:flex;flex-direction:column;padding-top:var(--st)}
-.header{height:56px;flex:none;display:flex;align-items:center;padding:0 16px;background:var(--s);border-bottom:1px solid var(--b)}
-.header h1{margin:0;font-size:17px}
-.games{display:flex;margin:8px 16px;background:var(--s2);border-radius:8px;padding:2px;flex:none}
-.games button{flex:1;border:0;background:0;padding:8px;border-radius:6px;color:var(--t2);font-size:13px}
-.games button.on{background:var(--el);color:var(--t)}
-.games button:disabled{opacity:.4}
-.ws{flex:1;display:flex;flex-direction:column;min-height:0;padding:0 16px}
-.card{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:12px;margin-bottom:8px}
-.card button{width:100%;text-align:left;background:0;border:0;color:inherit;padding:0}
-.meta{font-size:12px;color:var(--t2);margin-top:4px}
-.badge{font-size:10px;padding:2px 6px;border-radius:4px;background:var(--el);color:var(--w);margin-left:6px}
-.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;margin-bottom:8px}
-.objs button{background:var(--s2);border:1px solid var(--b);border-radius:8px;padding:8px;font-size:12px;color:var(--t2)}
-.objs button.on{border-color:var(--a);color:var(--t)}
-.objs button:disabled{opacity:.35}
-.cats{display:flex;gap:6px;overflow-x:auto;padding:8px 0;flex:none;scrollbar-width:none}
-.cats::-webkit-scrollbar{display:none}
-.cats button{flex:none;background:var(--s2);border:1px solid var(--b);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--t2)}
-.cats button.on{background:var(--el);color:var(--t);border-color:var(--a)}
-.panel{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.param{background:var(--s);border:1px solid var(--b);border-radius:10px;padding:12px;margin-bottom:8px}
-.param h{display:flex;justify-content:space-between}
-.note{font-size:11px;color:var(--tm);margin-top:6px}
-.gen{flex:none;padding:12px 16px calc(12px + var(--sb));background:var(--s);border-top:1px solid var(--b)}
-.gen button{width:100%;background:var(--a);color:#fff;border:0;border-radius:10px;padding:14px;font-weight:600}
-.gen button:disabled{background:var(--el);color:var(--tm)}
-.nav{flex:none;height:calc(64px + var(--sb));padding-bottom:var(--sb);display:flex;background:var(--s);border-top:1px solid var(--b)}
-.nav button{flex:1;background:0;border:0;font-size:11px;color:var(--tm)}
-.nav button.on{color:var(--t)}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;z-index:20}
-.sheet-b{width:100%;max-height:85vh;background:var(--s);border-radius:16px 16px 0 0;display:flex;flex-direction:column;padding-bottom:var(--sb)}
-.sh{padding:12px 16px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between}
-.ss{padding:8px 16px}
-.ss input{width:100%;background:var(--s2);border:1px solid var(--b);border-radius:8px;padding:10px;color:var(--t)}
-.sl{flex:1;overflow-y:auto}
-.sl button{width:100%;text-align:left;background:0;border:0;border-bottom:1px solid var(--b);padding:12px 16px;color:inherit}
-.sl button.sel{background:var(--el)}
-.page{flex:1;overflow-y:auto;padding:16px}
-</style>
 </head>
 <body>
-<div class="app" id="app"></div>
-<script>
-const PILOT=[
-{id:"2020-chevrolet-corvette-stingray-coupe",make:"Chevrolet",model:"Corvette Stingray Coupe",year:2020,pi:678,dt:"RWD",kg:1623,w:369000},
-{id:"2022-acura-nsx-type-s",make:"Acura",model:"NSX Type S",year:2022,pi:737,dt:"AWD",kg:1770,w:447000},
-{id:"2018-honda-civic-type-r",make:"Honda",model:"Civic Type R",year:2018,pi:571,dt:"FWD",kg:1414,w:228000},
-{id:"2022-mazda-mx-5-miata-rf",make:"Mazda",model:"MX-5 Miata RF",year:2022,pi:392,dt:"RWD",kg:1112,w:135000},
-{id:"2021-bmw-m4-competition-coup",make:"BMW",model:"M4 Competition",year:2021,pi:641,dt:"RWD",kg:1725,w:375000},
-{id:"2023-porsche-911-turbo-s",make:"Porsche",model:"911 Turbo S",year:2023,pi:789,dt:"AWD",kg:1565,w:478000}
-];
-const OBJS=[{id:"circuit",l:"Circuit",ok:1},{id:"road",l:"Road Racing",ok:1},{id:"street",l:"Street",ok:1},{id:"touge",l:"Hillclimb / Touge",ok:1},{id:"oval",l:"Oval",ok:0},{id:"drag",l:"Drag",ok:1},{id:"drift",l:"Drift",ok:1},{id:"rally",l:"Rally",ok:0},{id:"rx",l:"Rallycross",ok:0},{id:"off",l:"Cross-Country",ok:0}];
-const CATS=["Tires","Gearing","Alignment","Anti-roll Bars","Springs","Ride Height","Damping","Aero","Brakes","Differential"];
-let state={tab:"tune",game:"FM2023",v:null,obj:"circuit",cat:"Tires",sheet:0,q:"",res:null,gen:0,saved:[]};
-function gen(){
-  const v=state.v; if(!v)return;
-  const o=state.obj,c=state.cat,out=[];
-  const base=(id,val,unit,m)=>({id,val,unit,support:"estimated",conf:"low",m,lim:"Experimental heuristic. Not verified in-game."});
-  if(c==="Tires"){let p=32;if(o==="drag")p=28;else if(o==="drift")p=30;out.push(base("tire_pressure_front",p,"psi","Community starting pressure"),base("tire_pressure_rear",p,"psi","Community starting pressure"));}
-  else if(c==="Springs"){const f=Math.max(50,Math.round(v.kg*0.5*0.15));out.push(base("spring_front",f,"N/mm (est.)","Mass-scaled"),base("spring_rear",f,"N/mm (est.)","Mass-scaled"));}
-  else if(c==="Anti-roll Bars"){let f=20,r=20;if(v.dt==="RWD")r-=2;if(v.dt==="FWD")f-=2;out.push(base("arb_front",f,"1-65",""),base("arb_rear",r,"1-65",""));}
-  else if(c==="Alignment")out.push(base("camber_front",-1.5,"deg",""),base("camber_rear",-1,"deg",""));
-  else if(c==="Damping")out.push(base("bump",8,"abstract",""),base("rebound",10,"abstract",""));
-  else if(c==="Aero")out.push(base("aero_front",50,"%",""),base("aero_rear",50,"%",""));
-  else if(c==="Differential"){let a=30,d=20;if(o==="drag")a=80;if(o==="drift"){a=10;d=10;}out.push(base("diff_accel",a,"% lock",""),base("diff_decel",d,"% lock",""));}
-  else if(c==="Brakes")out.push(base("brake_bias",55,"% front",""));
-  else out.push({id:"unavailable",val:0,unit:"",support:"unsupported",conf:"low",m:"Missing gear ratios / ride height range",lim:"Cannot generate without complete data."});
-  state.res=out;state.gen=0;render();
-}
-function render(){
-  const v=state.v,tab=state.tab;
-  let html=`<header class="header"><h1>Vectrune</h1></header>
-  <div class="games"><button class="${state.game==='FM2023'?'on':''}" onclick="state.game='FM2023';render()">Forza Motorsport (2023)</button>
-  <button disabled title="No verified FH6 data">Forza Horizon 6</button></div>`;
-  if(tab==="tune"){
-    html+=`<div class="ws"><div class="card"><button onclick="state.sheet=1;render()"><strong>${v?v.year+' '+v.make+' '+v.model:'Select vehicle'}</strong><div class="meta">${v?v.dt+' · PI '+v.pi+' <span class="badge">community</span>':'Search pilot set'}</div></button></div>
-    <div class="objs">${OBJS.map(o=>`<button class="${state.obj===o.id?'on':''}" ${o.ok?'':'disabled'} onclick="state.obj='${o.id}';render()">${o.l}</button>`).join('')}</div>
-    <div class="cats">${CATS.map(c=>`<button class="${state.cat===c?'on':''}" onclick="state.cat='${c}';state.res=null;render()">${c}</button>`).join('')}</div>
-    <div class="panel">${!v?'<div class="param"><div class="note">Select a vehicle.</div></div>':state.res?state.res.map(r=>`<div class="param"><div style="display:flex;justify-content:space-between"><span>${r.id}</span><span>${r.support==='unsupported'?'—':r.val+' '+r.unit}</span></div><div class="note">${r.support} · ${r.conf} · ${r.lim}</div></div>`).join(''):'<div class="param"><div class="note">Generate to see experimental values. Missing inputs stay unsupported.</div></div>'}</div></div>
-    <div class="gen"><button ${v&&!state.gen?'':'disabled'} onclick="state.gen=1;render();setTimeout(gen,120)">${state.gen?'Generating…':'Generate Tune'}</button></div>`;
-  }else if(tab==="garage"){
-    html+=`<div class="page"><h2>Garage</h2><p class="meta">${PILOT.length} community-reported FM2023 vehicles. No verified records.</p>${PILOT.map(v=>`<div class="card"><strong>${v.year} ${v.make} ${v.model}</strong><div class="meta">${v.dt} · PI ${v.pi} · community_unverified</div></div>`).join('')}</div>`;
-  }else if(tab==="saved"){
-    html+=`<div class="page"><h2>Saved</h2>${state.saved.length?state.saved.map(s=>`<div class="card"><strong>${s.v.make} ${s.v.model}</strong><div class="meta">${s.res.length} values · experimental</div></div>`).join(''):'<p class="meta">None.</p>'}${state.res&&v?`<button onclick="state.saved.push({v:state.v,res:state.res});render()" style="margin-top:12px;background:var(--el);border:1px solid var(--b);border-radius:8px;padding:10px 14px;color:var(--t)">Save current</button>`:''}</div>`;
-  }else if(tab==="compare"){
-    html+=`<div class="page"><h2>Compare</h2><p class="meta">No measured baseline. Requires real-game records.</p></div>`;
-  }else{
-    html+=`<div class="page"><h2>Settings</h2><div class="card"><div>Units: Metric</div><div class="meta">Engine: C++17 core via C ABI (native). Browser results are experimental heuristic mirror of core/src/calculations.cpp.</div><div class="meta">iOS/Android builds: NOT VERIFIED.</div></div></div>`;
-  }
-  html+=`<nav class="nav">${['garage','tune','saved','compare','settings'].map(t=>`<button class="${tab===t?'on':''}" onclick="state.tab='${t}';render()">${t}</button>`).join('')}</nav>`;
-  if(state.sheet){
-    const q=state.q.toLowerCase();
-    const list=PILOT.filter(v=>!q||(v.make+v.model+v.year).toLowerCase().includes(q));
-    html+=`<div class="sheet" onclick="state.sheet=0;render()"><div class="sheet-b" onclick="event.stopPropagation()"><div class="sh"><strong>Select vehicle</strong><button onclick="state.sheet=0;render()">Close</button></div>
-    <div class="ss"><input placeholder="Search make, model, year" value="${state.q}" oninput="state.q=this.value;render()"></div>
-    <div class="sl">${list.length?list.map(v=>`<button class="${state.v&&state.v.id===v.id?'sel':''}" onclick="state.v=PILOT.find(x=>x.id==='${v.id}');state.res=null;state.sheet=0;render()"><div>${v.year} ${v.make} ${v.model}</div><div class="meta">${v.dt} · PI ${v.pi} · community_unverified</div></button>`).join(''):'<div style="padding:16px" class="meta">No matches.</div>'}</div></div></div>`;
-  }
-  document.getElementById('app').innerHTML=html;
-}
-render();
-</script>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

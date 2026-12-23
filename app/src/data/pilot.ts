@@ -1,0 +1,96 @@
+import type { Vehicle } from "./types";
+
+// Real pilot records from data/pilot/fm23-community (community_unverified).
+// Do not add fabricated vehicles.
+export const PILOT_VEHICLES: Vehicle[] = [
+  {
+    vehicle_id: "2020-chevrolet-corvette-stingray-coupe",
+    game_id: "FM2023",
+    make: "Chevrolet",
+    model: "Corvette Stingray Coupe",
+    model_year: 2020,
+    performance_index: 678,
+    drivetrain: "RWD",
+    car_class: 0,
+    stock: {
+      weight_kg: { value: 1623, unit: "kg", provenance: [{ source_id: "SRC-FM23DATA-MODELEXPORT", source_type: "community_submission", verification_status: "community_unverified", confidence: "low" }] },
+      power_w: { value: 369000, unit: "W", provenance: [{ source_id: "SRC-FM23DATA-MODELEXPORT", source_type: "community_submission", verification_status: "community_unverified", confidence: "low" }] },
+    },
+    notes: "Community-reported. Not second-checked in-game.",
+  },
+  {
+    vehicle_id: "2022-acura-nsx-type-s",
+    game_id: "FM2023",
+    make: "Acura",
+    model: "NSX Type S",
+    model_year: 2022,
+    performance_index: 737,
+    drivetrain: "AWD",
+    car_class: 0,
+    stock: {
+      weight_kg: { value: 1770, unit: "kg", provenance: [{ source_id: "SRC-FM23DATA-MODELEXPORT", source_type: "community_submission", verification_status: "community_unverified", confidence: "low" }] },
+      power_w: { value: 447000, unit: "W", provenance: [{ source_id: "SRC-FM23DATA-MODELEXPORT", source_type: "community_submission", verification_status: "community_unverified", confidence: "low" }] },
+    },
+    notes: "Community-reported. Not second-checked in-game.",
+  },
+  {
+    vehicle_id: "2018-honda-civic-type-r",
+    game_id: "FM2023",
+    make: "Honda",
+    model: "Civic Type R",
+    model_year: 2018,
+    performance_index: 571,
+    drivetrain: "FWD",
+    car_class: 0,
+    stock: {
+      weight_kg: { value: 1414, unit: "kg", provenance: [{ source_id: "SRC-FM23DATA-MODELEXPORT", source_type: "community_submission", verification_status: "community_unverified", confidence: "low" }] },
+      power_w: { value: 228000, unit: "W", provenance: [{ source_id: "SRC-FM23DATA-MODELEXPORT", source_type: "community_submission", verification_status: "community_unverified", confidence: "low" }] },
+    },
+    notes: "Community-reported. Not second-checked in-game.",
+  },
+  {
+    vehicle_id: "2022-mazda-mx-5-miata-rf",
+    game_id: "FM2023",
+    make: "Mazda",
+    model: "MX-5 Miata RF",
+    model_year: 2022,
+    performance_index: 392,
+    drivetrain: "RWD",
+    car_class: 0,
+    stock: {
+      weight_kg: { value: 1112, unit: "kg", provenance: [{ source_id: "SRC-FM23DATA-MODELEXPORT", source_type: "community_submission", verification_status: "community_unverified", confidence: "low" }] },
+      power_w: { value: 135000, unit: "W", provenance: [{ source_id: "SRC-FM23DATA-MODELEXPORT", source_type: "community_submission", verification_status: "community_unverified", confidence: "low" }] },
+    },
+    notes: "Community-reported. Not second-checked in-game.",
+  },
+  {
+    vehicle_id: "2021-bmw-m4-competition-coup",
+    game_id: "FM2023",
+    make: "BMW",
+    model: "M4 Competition",
+    model_year: 2021,
+    performance_index: 641,
+    drivetrain: "RWD",
+    car_class: 0,
+    stock: {
+      weight_kg: { value: 1725, unit: "kg", provenance: [{ source_id: "SRC-FM23DATA-MODELEXPORT", source_type: "community_submission", verification_status: "community_unverified", confidence: "low" }] },
+      power_w: { value: 375000, unit: "W", provenance: [{ source_id: "SRC-FM23DATA-MODELEXPORT", source_type: "community_submission", verification_status: "community_unverified", confidence: "low" }] },
+    },
+    notes: "Community-reported. Not second-checked in-game.",
+  },
+  {
+    vehicle_id: "2023-porsche-911-turbo-s",
+    game_id: "FM2023",
+    make: "Porsche",
+    model: "911 Turbo S",
+    model_year: 2023,
+    performance_index: 789,
+    drivetrain: "AWD",
+    car_class: 0,
+    stock: {
+      weight_kg: { value: 1565, unit: "kg", provenance: [{ source_id: "SRC-FM23DATA-MODELEXPORT", source_type: "community_submission", verification_status: "community_unverified", confidence: "low" }] },
+      power_w: { value: 478000, unit: "W", provenance: [{ source_id: "SRC-FM23DATA-MODELEXPORT", source_type: "community_submission", verification_status: "community_unverified", confidence: "low" }] },
+    },
+    notes: "Community-reported. Not second-checked in-game.",
+  },
+];
