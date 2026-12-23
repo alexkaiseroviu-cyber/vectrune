@@ -34,3 +34,12 @@ Direct in-game verification is unavailable in this environment. Inventing verifi
 ## Next actionable step
 
 Capture the six existing cars (Data Out + garage) and drop notes into `data/capture/`. Then second-check fields and only then add the remaining 14 candidates.
+
+## Capture intake (added ed462ee follow-up)
+
+- `tools/propose_from_capture.py` reads a Data Out CSV and writes a proposal.
+- Proposals set `promotion_allowed: false` and `decision: pending_review`.
+- They do not modify vehicle JSON and do not set verified status.
+- `data/capture/*.pending.json` marks the six pilot cars as awaiting capture.
+
+Still blocked on a real game session.
