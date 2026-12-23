@@ -307,7 +307,7 @@ ValidationRecord make_record() {
     record.engine_version = "test-engine-1";
     record.dataset_version = "synth-dataset-1";
     record.objective = "road";
-    record.environment = "synthetic-track";
+    record.track_or_location = "synthetic-track";
     record.source = "SRC-SYNTH-TEST";
     record.verification = Verification::verified_in_game;
     record.confidence = Confidence::high;
