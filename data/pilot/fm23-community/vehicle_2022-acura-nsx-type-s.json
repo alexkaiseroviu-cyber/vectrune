@@ -1,0 +1,54 @@
+{
+  "car_class": 0,
+  "drivetrain": "AWD",
+  "game_id": "FM2023",
+  "make": "Acura",
+  "model": "NSX Type S",
+  "model_year": 2022,
+  "notes": "Imported from AmiralPatate/FM23Data modelexport.csv. Community-compiled; values may differ by 1 due to unit conversion/rounding. Not second-checked in-game. Not verified.",
+  "performance_index": 737,
+  "record_type": "vehicle",
+  "revision": 1,
+  "schema_version": 1,
+  "stock": {
+    "power_w": {
+      "provenance": [
+        {
+          "confidence": "low",
+          "game_id": "FM2023",
+          "game_version": "community-modelexport-unknown-build",
+          "notes": "Imported from AmiralPatate/FM23Data modelexport.csv. Community-compiled; values may differ by 1 due to unit conversion/rounding. Not second-checked in-game. Not verified.",
+          "recorded_by": "AmiralPatate/FM23Data",
+          "revision": 1,
+          "second_check": null,
+          "source_date": "2026-12-22",
+          "source_id": "SRC-FM23DATA-MODELEXPORT",
+          "source_type": "community_submission",
+          "verification_status": "community_unverified"
+        }
+      ],
+      "unit": "W",
+      "value": 447000.0
+    },
+    "weight_kg": {
+      "provenance": [
+        {
+          "confidence": "low",
+          "game_id": "FM2023",
+          "game_version": "community-modelexport-unknown-build",
+          "notes": "Imported from AmiralPatate/FM23Data modelexport.csv. Community-compiled; values may differ by 1 due to unit conversion/rounding. Not second-checked in-game. Not verified.",
+          "recorded_by": "AmiralPatate/FM23Data",
+          "revision": 1,
+          "second_check": null,
+          "source_date": "2026-12-22",
+          "source_id": "SRC-FM23DATA-MODELEXPORT",
+          "source_type": "community_submission",
+          "verification_status": "community_unverified"
+        }
+      ],
+      "unit": "kg",
+      "value": 1770.0
+    }
+  },
+  "vehicle_id": "2022-acura-nsx-type-s"
+}
