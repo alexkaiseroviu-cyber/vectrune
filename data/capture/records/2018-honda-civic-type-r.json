@@ -1,0 +1,110 @@
+{
+  "record_type": "capture_record",
+  "status": "awaiting_capture",
+  "vehicle_id": "2018-honda-civic-type-r",
+  "identity": {
+    "year": 2018,
+    "make": "Honda",
+    "model": "Civic Type R"
+  },
+  "game_id": "FM2023",
+  "game_version": null,
+  "observer": null,
+  "observed_date": null,
+  "stock_no_upgrades": true,
+  "garage": {
+    "pi": {
+      "value": null,
+      "unit": null,
+      "source": null
+    },
+    "class_label": {
+      "value": null,
+      "unit": null,
+      "source": null
+    },
+    "power": {
+      "value": null,
+      "unit": null,
+      "source": null
+    },
+    "weight": {
+      "value": null,
+      "unit": null,
+      "source": null
+    },
+    "drivetrain": {
+      "value": null,
+      "unit": null,
+      "source": null
+    }
+  },
+  "data_out": {
+    "csv_path": null,
+    "power_w": {
+      "value": null,
+      "unit": null,
+      "source": null
+    },
+    "torque_nm": {
+      "value": null,
+      "unit": null,
+      "source": null
+    },
+    "car_ordinal": {
+      "value": null,
+      "unit": null,
+      "source": null
+    },
+    "car_class": {
+      "value": null,
+      "unit": null,
+      "source": null
+    },
+    "car_performance_index": {
+      "value": null,
+      "unit": null,
+      "source": null
+    },
+    "engine_max_rpm": {
+      "value": null,
+      "unit": null,
+      "source": null
+    }
+  },
+  "optional": {
+    "front_weight_pct": {
+      "value": null,
+      "unit": null,
+      "source": null
+    },
+    "wheelbase": {
+      "value": null,
+      "unit": null,
+      "source": null
+    },
+    "tire_size": {
+      "value": null,
+      "unit": null,
+      "source": null
+    },
+    "gear_count": {
+      "value": null,
+      "unit": null,
+      "source": null
+    },
+    "final_drive": {
+      "value": null,
+      "unit": null,
+      "source": null
+    }
+  },
+  "second_check": {
+    "reviewer": null,
+    "date": null,
+    "result": "pending",
+    "notes": null
+  },
+  "promotion_allowed": false,
+  "notes": "Fill observed values only. Leave null if not read. Do not estimate."
+}

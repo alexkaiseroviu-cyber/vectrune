@@ -43,3 +43,10 @@ Capture the six existing cars (Data Out + garage) and drop notes into `data/capt
 - `data/capture/*.pending.json` marks the six pilot cars as awaiting capture.
 
 Still blocked on a real game session.
+
+## Capture records (2cc5457 follow-up)
+
+- Six structured records in `data/capture/records/`. All `awaiting_capture`.
+- `tools/validate_capture_record.py` rejects incomplete records and any record without a confirmed second check.
+- Operator sheet: `docs/phase-3/capture-operator-sheet.md`.
+- Still blocked on a real game session. Zero verified vehicles.
