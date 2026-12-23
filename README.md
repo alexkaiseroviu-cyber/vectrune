@@ -2,7 +2,7 @@
 
 Deterministic C++17 tuning engine for Forza Motorsport (2023) and Forza Horizon 6, exposed through a version-1 C ABI.
 
-Vectrune is a commercial product in development whose goal is to become the category-leading Forza tuning calculator. The current repository contains the core engine, a small community-unverified pilot dataset, a browser mobile UI shell, data-capture tooling, and platform notes. No native iOS or Android builds have been verified, and no in-game validation sessions have been recorded. Experimental heuristics are labeled as estimates.
+Vectrune is a commercial product in development whose goal is to become the category-leading Forza tuning calculator. Authoritative implementation lives on `vibe/verified-tuning-data-9d2fd0` (see `docs/state/reconciliation-2026-12-23.md`). The branch contains the C++17 engine and version-1 C ABI, a 6-vehicle community-unverified FM2023 pilot, experimental heuristics labeled as estimates, a browser mobile shell, and data-capture tooling. `main` README is stale. No native iOS or Android builds have been verified, and no in-game validation sessions have been recorded. Critical-path blocker: P3 verified data.
 
 ## Prerequisites
 

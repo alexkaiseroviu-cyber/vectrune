@@ -57,9 +57,12 @@ set_target_properties(vr_abi_test PROPERTIES LINKER_LANGUAGE CXX)
 target_compile_options(vr_abi_test PRIVATE -Wall -Wextra -Wpedantic -Werror -std=c11)
 
 add_executable(vr_catalog_tests core/tests/test_catalog.cpp)
+add_executable(vr_heuristic_tests core/tests/test_heuristics.cpp)
+target_link_libraries(vr_heuristic_tests PRIVATE vectrune_core)
 target_link_libraries(vr_catalog_tests PRIVATE vectrune_core)
 target_compile_options(vr_catalog_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
 
 add_test(NAME core_tests COMMAND vr_core_tests)
 add_test(NAME abi_c11 COMMAND vr_abi_test)
 add_test(NAME catalog_tests COMMAND vr_catalog_tests)
+add_test(NAME heuristic_tests COMMAND vr_heuristic_tests)
