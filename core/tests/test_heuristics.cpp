@@ -1,6 +1,7 @@
 #include "vectrune/calculations.hpp"
 #include "vectrune/catalog.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <string>
@@ -63,10 +64,12 @@ void givenCompleteVehicle_whenTirePressureHeuristic_thenEstimatedLowConfidence()
     CHECK(!r.methodology.empty());
 }
 
-void givenMissingWeight_whenTirePressureHeuristic_thenUnsupported() {
+void givenMissingWeight_whenTirePressureHeuristic_thenPartialAndNoScalar() {
     const auto r = vectrune::calculate_tire_pressure_heuristic(make_missing_weight(), "circuit");
-    CHECK(r.support == Support::unsupported);
+    // front_weight_pct is still present, so support is partial, not unsupported.
+    CHECK(r.support == Support::partial);
     CHECK(!r.missing_fields.empty());
+    CHECK(std::find(r.missing_fields.begin(), r.missing_fields.end(), "weight_kg") != r.missing_fields.end());
     CHECK(!r.has_scalar);
 }
 
@@ -99,7 +102,7 @@ void givenCompleteVehicle_whenSpringRateHeuristic_thenPositiveRates() {
 
 int main() {
     givenCompleteVehicle_whenTirePressureHeuristic_thenEstimatedLowConfidence();
-    givenMissingWeight_whenTirePressureHeuristic_thenUnsupported();
+    givenMissingWeight_whenTirePressureHeuristic_thenPartialAndNoScalar();
     givenDragObjective_whenDifferentialHeuristic_thenHigherAccelLock();
     givenUnknownObjective_whenDifferentialHeuristic_thenStillEstimated();
     givenCompleteVehicle_whenSpringRateHeuristic_thenPositiveRates();
