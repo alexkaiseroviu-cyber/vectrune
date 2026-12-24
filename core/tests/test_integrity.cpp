@@ -43,4 +43,40 @@ int main() {
     evidence.sources[0].status = EvidenceStatus::verified;
     evidence.sources[0].reference = "synthetic-test-reference";
     assert(!validate_vehicle_evidence(vehicle, evidence).production_ready());
+
+    // Synthetic upgrade inputs: low-confidence base must not become high confidence.
+    vehicle.power_w = {1000.0, true, Verification::community_unverified, Confidence::low};
+    vehicle.torque_nm = {100.0, true, Verification::verified_in_game, Confidence::high};
+    vehicle.drivetrain = {"AWD", true, Verification::community_unverified, Confidence::low};
+    vehicle.performance_index = 500;
+    catalog.vehicles[0] = vehicle;
+    Upgrade upgrade;
+    upgrade.upgrade_id = "synthetic-upgrade";
+    upgrade.game_id = "SYNTH_TEST";
+    upgrade.compatibility = Compatibility::all_vehicles;
+    upgrade.effects.power_w = {10.0, true, Verification::verified_in_game, Confidence::high};
+    upgrade.effects.torque_nm = {10.0, true, Verification::community_unverified, Confidence::low};
+    upgrade.effects.drivetrain = {"RWD", true, Verification::verified_in_game, Confidence::high};
+    upgrade.effects.performance_index = {1e100, true, Verification::verified_in_game, Confidence::high};
+    catalog.upgrades.push_back(upgrade);
+    Engine engine(catalog, "synthetic-engine");
+    auto snapshot = engine.resolve_configuration(vehicle.vehicle_id, {upgrade.upgrade_id});
+    assert(snapshot.valid);
+    assert(snapshot.derived.power_w.value == 1010.0);
+    assert(snapshot.derived.power_w.confidence == Confidence::low);
+    assert(snapshot.derived.power_w.verification == Verification::community_unverified);
+    assert(snapshot.derived.torque_nm.confidence == Confidence::low);
+    assert(snapshot.derived.torque_nm.verification == Verification::community_unverified);
+    assert(snapshot.derived.drivetrain.confidence == Confidence::low);
+    assert(snapshot.derived.drivetrain.verification == Verification::community_unverified);
+    assert(snapshot.derived.performance_index == 500);
+    assert(!snapshot.unknown_upgrade_effects.empty());
+    // Non-finite additive result must be rejected without replacing the original value.
+    catalog.vehicles[0].power_w.value = std::numeric_limits<double>::max();
+    catalog.upgrades[0].effects.power_w.value = std::numeric_limits<double>::max();
+    Engine overflow_engine(catalog, "synthetic-engine");
+    snapshot = overflow_engine.resolve_configuration(vehicle.vehicle_id, {upgrade.upgrade_id});
+    assert(snapshot.derived.power_w.value == std::numeric_limits<double>::max());
+    assert(snapshot.derived.power_w.verification == Verification::unknown);
+    assert(snapshot.derived.power_w.confidence == Confidence::low);
 }
