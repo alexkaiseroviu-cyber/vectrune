@@ -965,6 +965,83 @@ def compare_tune_snapshots(previous: Dict[str, Any], current: Dict[str, Any],
     return report
 
 
+TELEMETRY_METRIC_MAP = {
+    "time_0_100_kmh": "launch_0_100_kmh_s",
+    "braking_distance_100_0_m": "braking_distance_100_0_m",
+    "braking_time_100_0_s": "braking_time_100_0_s",
+    "max_speed_kmh": "max_speed_kmh",
+    "peak_wheelspin_slip_ratio": "peak_wheelspin_slip_ratio",
+    "gear_transition_count": "gear_transition_count",
+    "best_lap_s": "best_lap_s",
+    "last_lap_s": "last_lap_s",
+    "max_lateral_accel_m_s2": "max_lateral_accel_m_s2",
+    "max_yaw_rate_rad_s": "max_yaw_rate_rad_s",
+    "suspension_travel_max_m": "suspension_travel_max_m",
+}
+
+
+def validate_telemetry_link(record: Dict[str, Any], session: Dict[str, Any]) -> Dict[str, Any]:
+    """Validate the relationship between a telemetry summary and a benchmark record.
+
+    Telemetry-derived primary metrics require a complete telemetry session whose
+    matching derived metric is available. Manual/synthetic benchmark sources may
+    reference a telemetry summary informationally.
+    """
+    errors: List[str] = []
+    warnings: List[str] = []
+    errors.extend(validate_record(record))
+    errors.extend(schema_errors(session, "telemetry-session.schema.json"))
+    if errors:
+        return {
+            "record_type": "telemetry_benchmark_link",
+            "benchmark_record_id": record.get("benchmark_record_id"),
+            "valid": False,
+            "uses_telemetry": False,
+            "errors": errors,
+            "warnings": warnings,
+        }
+    source = str(record.get("environment", {}).get("measurement_source", "")).lower()
+    uses_telemetry = any(token in source for token in ("telemetry", "data out", "data_out"))
+    completeness = session.get("completeness", {})
+    if session.get("source", {}).get("valid_packet_count", 0) <= 0:
+        errors.append("telemetry session has no valid packets")
+    primary = record.get("primary_metric", {}).get("metric_id")
+    mapped = TELEMETRY_METRIC_MAP.get(primary)
+    if uses_telemetry:
+        if not completeness.get("complete"):
+            flags = ", ".join(completeness.get("flags", [])) or "unknown"
+            errors.append(f"telemetry session is incomplete: {flags}")
+        if mapped:
+            derived = session.get("derived_metrics", {}).get(mapped)
+            if derived is None:
+                errors.append(f"telemetry summary lacks derived metric {mapped!r}")
+            elif not derived.get("available"):
+                errors.append(f"derived telemetry metric {mapped!r} is unavailable for primary metric {primary!r}")
+            elif derived.get("unit_status") == "community_unverified":
+                warnings.append(
+                    f"derived telemetry metric {mapped!r} uses community-documented units; confirm before release"
+                )
+        else:
+            warnings.append(
+                f"no automatic telemetry mapping for primary metric {primary!r}; manual cross-check required"
+            )
+    else:
+        warnings.append("benchmark measurement_source is not telemetry; telemetry link is informational only")
+    return {
+        "record_type": "telemetry_benchmark_link",
+        "schema_version": 1,
+        "benchmark_record_id": record.get("benchmark_record_id"),
+        "primary_metric": primary,
+        "derived_metric_checked": mapped if uses_telemetry else None,
+        "uses_telemetry": uses_telemetry,
+        "telemetry_layouts": session.get("source", {}).get("layouts", []),
+        "telemetry_complete": completeness.get("complete"),
+        "valid": not errors,
+        "errors": errors,
+        "warnings": warnings,
+    }
+
+
 def check_stored_analysis(record: Dict[str, Any], policy_overrides: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Recompute a stored benchmark record's analysis and compare it with any saved analysis."""
     analysis = compare_record(record, policy_overrides)

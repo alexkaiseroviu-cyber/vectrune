@@ -19,7 +19,8 @@ standard-library Python tools (`tools/benchmark_core.py`, `tools/benchmark.py`,
 3. **Analysis** (`compare_record` / C++ `compare_benchmark_record`) validates
    the record, checks configuration comparability, computes per-arm statistics
    with outlier identification, confidence intervals, repeatability, practical
-   significance, and a decision.
+   significance, and a decision. `link-check` validates telemetry-session
+   linkage for telemetry-derived metrics.
 4. **Report** (`make_report`, `render_markdown`, C++ `serialize_benchmark_report`)
    contains every required field and clearly labels synthetic fixtures versus
    recorded observations.

@@ -72,6 +72,10 @@ derived summaries; raw capture stays in source units.
   numbers; `tools/telemetry.py` reads raw or CSV captures.
 - `tools/telemetry.py summarize <capture> --out summary.json` writes a
   schema-validated `telemetry_session` summary.
+- `tools/benchmark.py link-check --record <benchmark.json> --telemetry <summary.json>`
+  validates that a telemetry-derived benchmark record references a complete
+  session whose matching derived metric is available; community unit status is
+  reported as a warning. Manual/synthetic sources are linked informationally.
 - Not all signals are exposed by every layout or game: missing fields are
   reported in `signals.unavailable` with a reason.
 

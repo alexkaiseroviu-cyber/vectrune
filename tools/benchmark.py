@@ -191,6 +191,20 @@ def cmd_calibrate(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_link_check(args: argparse.Namespace) -> int:
+    record = json.loads(pathlib.Path(args.record).read_text())
+    session = json.loads(pathlib.Path(args.telemetry).read_text())
+    report = core.validate_telemetry_link(record, session)
+    text = json.dumps(report, indent=2, sort_keys=True) + "\n"
+    if args.out:
+        pathlib.Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        pathlib.Path(args.out).write_text(text)
+        print(f"wrote {args.out}", file=sys.stderr)
+    else:
+        sys.stdout.write(text)
+    return 0 if report["valid"] else 1
+
+
 def cmd_regress(args: argparse.Namespace) -> int:
     if args.record:
         record = json.loads(pathlib.Path(args.record).read_text())
@@ -242,6 +256,12 @@ def build_parser() -> argparse.ArgumentParser:
     calibrate.add_argument("--strict", action="store_true", help="fail when no eligible records exist")
     policy_args(calibrate)
     calibrate.set_defaults(func=cmd_calibrate)
+
+    link = sub.add_parser("link-check", help="validate telemetry session -> benchmark record linkage")
+    link.add_argument("--record", required=True)
+    link.add_argument("--telemetry", required=True)
+    link.add_argument("--out")
+    link.set_defaults(func=cmd_link_check)
 
     regress = sub.add_parser("regress", help="detect tune snapshot or stored analysis regressions")
     regress.add_argument("--previous")

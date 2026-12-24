@@ -94,6 +94,21 @@ void test_serialize() {
     std::string s = serialize_tune_result(r);
     CHECK(s.find("test-vehicle") != std::string::npos);
     CHECK(s.find("speed_focus") != std::string::npos);
+    CHECK(s.find("algorithm_version") != std::string::npos);
+}
+
+void test_generate_tune_is_deterministic() {
+    Vehicle v = make_test_vehicle();
+    TuneObjective obj;
+    obj.discipline = DrivingDiscipline::circuit_racing;
+    TuneResult first = generate_tune(v, obj, {"synthetic-upgrade"});
+    TuneResult second = generate_tune(v, obj, {"synthetic-upgrade"});
+    CHECK(serialize_tune_result(first) == serialize_tune_result(second));
+    CHECK(first.parameters.size() == second.parameters.size());
+    for (std::size_t i = 0; i < first.parameters.size(); ++i) {
+        CHECK(first.parameters[i].parameter_id == second.parameters[i].parameter_id);
+        CHECK(first.parameters[i].value == second.parameters[i].value);
+    }
 }
 
 int main() {
@@ -102,6 +117,7 @@ int main() {
     test_generate_tune_with_partial_data();
     test_validate_rejects_extreme();
     test_serialize();
+    test_generate_tune_is_deterministic();
 
     if (g_failures == 0) {
         std::cout << "tuning_engine tests: all passed\n";

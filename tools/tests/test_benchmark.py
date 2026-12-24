@@ -344,6 +344,105 @@ class BenchmarkReportTests(unittest.TestCase):
         self.assertNotEqual(dataset_a["dataset_version"], dataset_c["dataset_version"])
 
 
+def make_telemetry_session(complete=True, launch_available=True):
+    return {
+        "record_type": "telemetry_session",
+        "schema_version": 1,
+        "source": {
+            "packet_count": 2,
+            "valid_packet_count": 2,
+            "invalid_packet_count": 0,
+            "layouts": ["dash_fm2023"],
+            "layout_statuses": ["official_field_order_size_community"],
+            "invalid_packet_errors": [],
+        },
+        "completeness": {
+            "complete": complete,
+            "flags": [] if complete else ["timestamp_gap_exceeds_threshold"],
+            "duration_s": 1.0,
+            "max_gap_ms": 100.0,
+            "max_gap_threshold_ms": 500.0,
+            "race_on_samples": 2,
+            "race_off_samples": 0,
+            "timestamp_wrap_events": 0,
+            "non_monotonic_timestamps": 0,
+            "duplicate_timestamps": 0,
+        },
+        "signals": {"available": {}, "unavailable": []},
+        "derived_metrics": {
+            "launch_0_100_kmh_s": {
+                "available": launch_available,
+                "value": 5.3 if launch_available else None,
+                "unit": "s",
+                "source": "telemetry Speed + TimestampMS",
+                "unit_status": "community_unverified",
+                "note": "synthetic fixture summary",
+            }
+        },
+        "notes": ["synthetic fixture summary for link validation tests"],
+    }
+
+
+class BenchmarkTelemetryLinkTests(unittest.TestCase):
+    def _run(self, argv):
+        stdout = io.StringIO()
+        stderr = io.StringIO()
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+            code = benchmark.main(argv)
+        return code, stdout.getvalue(), stderr.getvalue()
+
+    def test_telemetry_link_requires_complete_session_and_available_metric(self):
+        record = load_fixture()
+        record["environment"]["measurement_source"] = "Data Out telemetry"
+        link = core.validate_telemetry_link(record, make_telemetry_session())
+        self.assertTrue(link["valid"])
+        self.assertTrue(link["uses_telemetry"])
+        self.assertEqual(link["derived_metric_checked"], "launch_0_100_kmh_s")
+        self.assertTrue(any("community-documented" in warning for warning in link["warnings"]))
+
+        link = core.validate_telemetry_link(record, make_telemetry_session(complete=False))
+        self.assertFalse(link["valid"])
+        self.assertTrue(any("incomplete" in error for error in link["errors"]))
+
+        link = core.validate_telemetry_link(record, make_telemetry_session(launch_available=False))
+        self.assertFalse(link["valid"])
+        self.assertTrue(any("unavailable" in error for error in link["errors"]))
+
+    def test_manual_or_synthetic_source_link_is_informational(self):
+        record = load_fixture()
+        link = core.validate_telemetry_link(record, make_telemetry_session())
+        self.assertTrue(link["valid"])
+        self.assertFalse(link["uses_telemetry"])
+        self.assertTrue(any("informational" in warning for warning in link["warnings"]))
+
+    def test_invalid_telemetry_summary_is_rejected(self):
+        record = load_fixture()
+        session = make_telemetry_session()
+        del session["signals"]
+        link = core.validate_telemetry_link(record, session)
+        self.assertFalse(link["valid"])
+        self.assertTrue(link["errors"])
+
+    def test_link_check_cli(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            record = load_fixture()
+            record["environment"]["measurement_source"] = "Data Out telemetry"
+            record_path = pathlib.Path(tmp) / "record.json"
+            session_path = pathlib.Path(tmp) / "session.json"
+            record_path.write_text(json.dumps(record))
+            session_path.write_text(json.dumps(make_telemetry_session()))
+            code, stdout, _ = self._run(["link-check", "--record", str(record_path),
+                                         "--telemetry", str(session_path)])
+            self.assertEqual(code, 0)
+            self.assertTrue(json.loads(stdout)["valid"])
+
+            session_path.write_text(json.dumps(make_telemetry_session(complete=False)))
+            code, stdout, _ = self._run(["link-check", "--record", str(record_path),
+                                         "--telemetry", str(session_path)])
+            self.assertEqual(code, 1)
+            self.assertFalse(json.loads(stdout)["valid"])
+
+
 class BenchmarkRegressionTests(unittest.TestCase):
     def test_tune_snapshot_regression_detection(self):
         previous = {
