@@ -10,11 +10,18 @@ ConfigurationSnapshot Engine::resolve_configuration(
     const std::string& vehicle_id,
     const std::vector<std::string>& selected_upgrades,
     const std::vector<VehicleEvidence>& evidence) const {
-    // Reuse the established upgrade and tuning resolution path without duplicating formulas.
     ConfigurationSnapshot snapshot = resolve_configuration(vehicle_id, selected_upgrades);
+    snapshot.production_ready = false;
     if (!snapshot.valid) return snapshot;
 
-    const IntegrityReport report = validate_catalog_integrity(catalog_, evidence);
+    // Embedded evidence is the default. Explicit evidence remains supported for
+    // import/verification tools; it must not silently override an inconsistent ID.
+    std::vector<VehicleEvidence> records = evidence;
+    if (records.empty()) {
+        for (const Vehicle& vehicle : catalog_.vehicles)
+            records.push_back(vehicle.evidence);
+    }
+    const IntegrityReport report = validate_catalog_integrity(catalog_, records);
     bool has_hard_error = false;
     bool has_low_confidence = false;
     for (const IntegrityIssue& issue : report.issues) {
@@ -29,7 +36,6 @@ ConfigurationSnapshot Engine::resolve_configuration(
         snapshot.errors.push_back(std::string("integrity:") + severity + ":" +
                                   issue.code + ":" + issue.path);
     }
-    // Unknown upgrade effects and missing calculation inputs are not production evidence.
     const bool missing_inputs = !snapshot.missing_required_data.empty() ||
                                 !snapshot.unknown_upgrade_effects.empty();
     if (missing_inputs)
@@ -42,8 +48,10 @@ ConfigurationSnapshot Engine::resolve_configuration(
             calculation.support = Support::unsupported;
             calculation.explanation = "blocked: vehicle evidence or required inputs are not production validated";
         }
-        snapshot.configuration_hash.clear(); // No production recommendation identity.
+        snapshot.configuration_hash.clear();
         snapshot.errors.push_back("capability:production_calculation_blocked");
+    } else {
+        snapshot.production_ready = true;
     }
     std::sort(snapshot.errors.begin(), snapshot.errors.end());
     snapshot.errors.erase(std::unique(snapshot.errors.begin(), snapshot.errors.end()),
