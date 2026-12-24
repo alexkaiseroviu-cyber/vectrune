@@ -6,7 +6,6 @@
 namespace vectrune {
 enum class Verification { unknown, verified_in_game, verified_official, observed_unchecked,
     licensed_unverified, community_unverified, estimate };
-enum class Confidence { low, medium, high };
 enum class Support { full, partial, estimated, unsupported };
 enum class Compatibility { unknown, all_vehicles, selected_vehicles };
 template <typename T> struct Field {
@@ -53,7 +52,6 @@ struct Vehicle {
     std::vector<CurvePoint> power_curve;
     std::vector<CurvePoint> torque_curve;
     std::vector<std::string> available_upgrade_ids;
-    // FieldSource entries are keyed by field_name and stored with the vehicle.
     VehicleEvidence evidence;
 };
 struct UpgradeEffect {
@@ -122,7 +120,6 @@ struct ConfigurationSnapshot {
     std::vector<std::string> errors;
     Support support = Support::unsupported;
     std::string configuration_hash;
-    // Explicit gate: legacy structural resolution cannot certify production readiness.
     bool production_ready = false;
 };
 class Engine {
