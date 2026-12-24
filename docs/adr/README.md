@@ -6,5 +6,7 @@ Each record states: context, decision, alternatives considered, consequences, an
 
 Planned:
 - 0001: core language and ABI (Phase 2, after the P4 spike).
-- 0002: mobile stack for v1 (end of P6 spike).
-- 0003: data package signing and key management (P15).
+- 0002: catalog and validation modules.
+- 0003: calculation integrity and provenance.
+- 0004: native storage.
+- 0005: benchmark evidence, provenance classes, and calibration gating (Phase 7).

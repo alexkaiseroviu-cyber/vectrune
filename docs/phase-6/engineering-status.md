@@ -41,3 +41,10 @@ All generated values remain `Support::estimated` or lower. Confidence is low. Mi
 - No multi-objective optimizer; single-discipline bias is applied inside existing heuristics.
 
 Unit tests do not equal in-game validation.
+
+## Phase 7 addendum (2026-12-24)
+
+- Fixed the Phase 6 test compile failure (`std::find` without `<algorithm>`) that had both `core-release` and `core-sanitizers` failing on `d77065c`.
+- Added `algorithm_version` to `TuneResult` and its serializer.
+- Phase 6 outputs remain unchanged; no calibration was applied because no verified evidence exists.
+- See `docs/phase-7/audit.md` and `docs/phase-7/engineering-status.md` for the full audit and current status.

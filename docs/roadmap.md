@@ -1,6 +1,6 @@
 # Vectrune Development Roadmap
 
-Status: **P3 verified-data exit is not met (0 verified). P5 calculation readiness is documented; no calculation is release eligible. Phase 6 core tuning engine architecture advanced with structured TuneResult, discipline objectives, explicit missing-input reporting, and constraint validation. All outputs remain heuristic/estimated. See docs/phase-6/engineering-status.md.**
+Status: **P3 verified-data exit is not met (0 verified). P5 calculation readiness is documented; no calculation is release eligible. Phase 6 core tuning engine architecture advanced with structured TuneResult, discipline objectives, explicit missing-input reporting, and constraint validation. Phase 7 benchmark, telemetry, calibration-dataset, reporting, regression, and empirical optimization infrastructure is implemented; 0 real-game benchmark records and 0 real telemetry captures exist, so P11 exit criteria remain unmet. All outputs remain heuristic/estimated. See docs/phase-6/engineering-status.md and docs/phase-7/engineering-status.md.**
 Sizes (S/M/L) are relative effort, not calendar dates. Dates should be set only after Phase 1 evidence is in.
 
 ## Principles
@@ -100,6 +100,7 @@ Parallel after P1: data (P2–P3), engine (P4), and app shell (P6).
 - Goal: a repeatable way to measure tunes, and the first fair comparison against ForzaTune Pro.
 - Deliverables: test-route protocol, lap and handling logging sheet, benchmark harness, matched-condition comparison (same car, game version, upgrades, tires, track, conditions), uncertainty reporting.
 - Exit: the protocol has run at least 3 times per arm with reported variance; results are published with methodology, whether they favor Vectrune or not.
+- Current state (Phase 7 branch): protocol definitions (7 disciplines), benchmark/telemetry/calibration/reporting/regression tooling, and a synthetic fixture exist. **Exit not met:** 0 real-game benchmark runs, 0 live telemetry captures, 0 verified vehicles.
 
 ### P12 — Telemetry import (M, conditional)
 - Goal: import recorded session data where the game and platform support it.

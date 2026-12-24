@@ -350,7 +350,7 @@ std::string verification_to_string(Verification v) {
 }  // namespace
 
 std::string stable_hash_hex(const std::string& input) {
-    std::uint64_t hash = 1469598103934665603ULL;
+    std::uint64_t hash = 14695981039346656037ULL;
     for (unsigned char byte : input) {
         hash ^= static_cast<std::uint64_t>(byte);
         hash *= 1099511628211ULL;
@@ -892,12 +892,10 @@ BenchmarkComparison compare_benchmark_record(const BenchmarkRecord& record,
     if (record.record_class == RecordClass::synthetic_fixture) {
         comparison.confidence = Confidence::low;
         comparison.evidence = EvidenceLevel::mathematically_feasible;
-    } else if (internal_or_independent && evidence_decision && both_repeatable &&
+    } else if (independent && evidence_decision && both_repeatable &&
                comparison.difference_ci.valid && comparison.practical_significance) {
         comparison.confidence = Confidence::high;
-        comparison.evidence = independent ? EvidenceLevel::release_eligible
-                                          : EvidenceLevel::empirically_evaluated;
-        if (!independent) comparison.notes.push_back("internal observation is not independently verified");
+        comparison.evidence = EvidenceLevel::independently_validated;
     } else if (internal_or_independent && comparison.decision != BenchmarkDecision::insufficient_data &&
                comparison.decision != BenchmarkDecision::not_comparable && comparison.difference_ci.valid) {
         comparison.confidence = Confidence::medium;
@@ -1180,6 +1178,7 @@ TuneRegressionReport compare_tune_results(const TuneResult& previous,
     if (!current_violations.empty()) report.regression_detected = true;
     if (!report.parameter_changes.empty()) {
         report.notes.push_back("tune parameters changed; check constraint and benchmark evidence before release");
+        report.regression_detected = true;
     }
     if (previous.algorithm_version != current.algorithm_version) {
         report.notes.push_back("algorithm version changed: " + previous.algorithm_version + " -> " +

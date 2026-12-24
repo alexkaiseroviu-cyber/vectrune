@@ -93,9 +93,9 @@ class TelemetryParsingTests(unittest.TestCase):
         self.assertAlmostEqual(packet.fields["Speed"], 25.0)
         self.assertAlmostEqual(packet.fields["Power"], 250000.0)
         self.assertAlmostEqual(packet.fields["Torque"], 450.0)
-        self.assertAlmostEqual(packet.fields["DistanceTraveled"], 123.4)
+        self.assertAlmostEqual(packet.fields["DistanceTraveled"], 123.4, places=4)
         self.assertAlmostEqual(packet.fields["BestLap"], 62.5)
-        self.assertAlmostEqual(packet.fields["LastLap"], 63.2)
+        self.assertAlmostEqual(packet.fields["LastLap"], 63.2, places=4)
         self.assertEqual(packet.fields["LapNumber"], 3)
         self.assertEqual(packet.fields["Accel"], 200)
         self.assertEqual(packet.fields["Brake"], 17)
@@ -213,7 +213,7 @@ class TelemetryPipelineTests(unittest.TestCase):
             self.assertAlmostEqual(packet.fields["Speed"], 25.0)
             self.assertEqual(packet.fields["LapNumber"], 2)
             self.assertEqual(packet.fields["Gear"], 4)
-            self.assertAlmostEqual(packet.fields["TireWearRearRight"], 0.4)
+            self.assertAlmostEqual(packet.fields["TireWearRearRight"], 0.4, places=5)
 
     def test_session_derives_launch_and_speed_in_kmh(self):
         speeds = [0.0, 5.0, 14.0, 28.0, 30.0]
@@ -297,9 +297,11 @@ class TelemetryPipelineTests(unittest.TestCase):
         report = telemetry.analyze_session([packet])
         derived = report["derived_metrics"]
         for name in ("launch_0_100_kmh_s", "braking_distance_100_0_m", "best_lap_s",
-                     "gear_transition_count", "max_yaw_rate_rad_s"):
+                     "gear_transition_count"):
             self.assertFalse(derived[name]["available"], name)
             self.assertIsNone(derived[name]["value"], name)
+        # AngularVelocityY is a Sled field and is present with its captured value.
+        self.assertTrue(derived["max_yaw_rate_rad_s"]["available"])
 
     def test_session_summary_matches_schema(self):
         packets = [

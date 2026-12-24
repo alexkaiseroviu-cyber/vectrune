@@ -555,16 +555,14 @@ def compare_record(record: Dict[str, Any], policy_overrides: Optional[Dict[str, 
         analysis["confidence"] = "low"
         analysis["evidence"] = "mathematically_feasible"
     elif (
-        internal_or_independent
+        independent
         and evidence_decision
         and both_repeatable
         and analysis["difference_ci"].get("valid")
         and analysis["practical_significance"]
     ):
         analysis["confidence"] = "high"
-        analysis["evidence"] = "release_eligible" if independent else "empirically_evaluated"
-        if not independent:
-            analysis["notes"].append("internal observation is not independently verified")
+        analysis["evidence"] = "independently_validated"
     elif (
         internal_or_independent
         and decision not in ("insufficient_data", "not_comparable")
@@ -956,6 +954,7 @@ def compare_tune_snapshots(previous: Dict[str, Any], current: Dict[str, Any],
 
     if report["parameter_changes"]:
         report["notes"].append("tune parameters changed; check constraint and benchmark evidence before release")
+        report["regression_detected"] = True
     if previous.get("algorithm_version") != current.get("algorithm_version"):
         report["notes"].append(
             f"algorithm version changed: {previous.get('algorithm_version')} -> {current.get('algorithm_version')}; "
