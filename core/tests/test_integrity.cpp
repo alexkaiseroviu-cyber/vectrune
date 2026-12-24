@@ -20,6 +20,7 @@ int main() {
     source.source_type = "test";
     source.retrieved_on = "2026-02-29";
     source.verification_method = "synthetic";
+    source.unit = "kg";
     evidence.sources.push_back(source);
     assert(!validate_vehicle_evidence(vehicle, evidence).structurally_valid());
     evidence.sources[0].retrieved_on = "2024-02-29";
