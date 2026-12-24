@@ -67,8 +67,13 @@ add_executable(vr_integrity_tests core/tests/test_integrity.cpp)
 target_link_libraries(vr_integrity_tests PRIVATE vectrune_core)
 target_compile_options(vr_integrity_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
 
+add_executable(vr_validated_resolution_tests core/tests/test_validated_resolution.cpp)
+target_link_libraries(vr_validated_resolution_tests PRIVATE vectrune_core)
+target_compile_options(vr_validated_resolution_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+
 add_test(NAME core_tests COMMAND vr_core_tests)
 add_test(NAME abi_c11 COMMAND vr_abi_test)
 add_test(NAME catalog_tests COMMAND vr_catalog_tests)
 add_test(NAME heuristic_tests COMMAND vr_heuristic_tests)
 add_test(NAME integrity_tests COMMAND vr_integrity_tests)
+add_test(NAME validated_resolution_tests COMMAND vr_validated_resolution_tests)
