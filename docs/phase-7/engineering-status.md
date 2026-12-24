@@ -19,7 +19,7 @@ Date: 2026-12-24. Branch: `vibe/phase-6-core-engine`.
 | Benchmark reports | Implemented | JSON and Markdown, synthetic banner, measured-vs-model separation |
 | Benchmark-driven optimization | Implemented (empirical only) | constraint candidate generation and empirical ranking; no fabricated scores |
 | C ABI | Unchanged version 1 | Existing C11 test preserved |
-| CI | Updated | pytest/unittest, benchmark validate/report/calibrate steps, release and sanitizers |
+| CI | Verified passing | All 3 jobs passed on `844fbe0`: Release 6/6 CTest, ASan/UBSan 6/6 CTest, 92 Python tests (1 skipped), benchmark validation/report/calibration |
 
 ## Not implemented / not claimed
 
@@ -53,3 +53,5 @@ Date: 2026-12-24. Branch: `vibe/phase-6-core-engine`.
 4. Quantify upgrade effects and apply them in the engine.
 5. Decide PR #1 topology (it is draft and behind Phase 6/7 work); do not merge
    automatically.
+
+Full 28-point delivery report: `docs/phase-7/final-implementation-report.md`.
