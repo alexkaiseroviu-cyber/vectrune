@@ -16,6 +16,7 @@ add_library(vectrune_core
   core/src/value_result.cpp
   core/src/baseline.cpp
   core/src/catalog.cpp
+  core/src/validated_resolution.cpp
   core/src/calculations.cpp
   core/src/validation.cpp
   core/src/abi.cpp
