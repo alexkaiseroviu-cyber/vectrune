@@ -1,8 +1,9 @@
 #include "vectrune/tuning_engine.hpp"
 
+#include <algorithm>
 #include <cassert>
-#include <iostream>
 #include <cmath>
+#include <iostream>
 
 using namespace vectrune;
 

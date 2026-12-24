@@ -61,6 +61,7 @@ struct ConstraintViolation {
 struct TuneResult {
     std::string vehicle_id;
     std::string game_id;
+    std::string algorithm_version = "heuristics-v2";
     int calculation_version = 1;
     int data_version = 1;
     TuneObjective objective;

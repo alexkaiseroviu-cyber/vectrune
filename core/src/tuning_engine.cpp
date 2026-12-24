@@ -79,6 +79,7 @@ TuneResult generate_tune(const Vehicle& vehicle,
     result.vehicle_id = vehicle.vehicle_id;
     result.game_id = vehicle.game_id;
     result.objective = objective;
+    result.algorithm_version = "heuristics-v2";
     result.calculation_version = 2;
     result.data_version = 1;
 
@@ -190,6 +191,7 @@ std::string serialize_tune_result(const TuneResult& result) {
     os << "{\n";
     os << "  \"vehicle_id\": \"" << result.vehicle_id << "\",\n";
     os << "  \"game_id\": \"" << result.game_id << "\",\n";
+    os << "  \"algorithm_version\": \"" << result.algorithm_version << "\",\n";
     os << "  \"discipline\": \"" << discipline_to_string(result.objective.discipline) << "\",\n";
     os << "  \"overall_support\": \"" << static_cast<int>(result.overall_support) << "\",\n";
     os << "  \"overall_confidence\": \"" << static_cast<int>(result.overall_confidence) << "\",\n";
