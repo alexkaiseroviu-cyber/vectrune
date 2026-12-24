@@ -1,36 +1,21 @@
 #ifndef VECTRUNE_CATALOG_HPP
 #define VECTRUNE_CATALOG_HPP
-
 #include "vectrune/provenance.hpp"
 #include <string>
 #include <vector>
-
 namespace vectrune {
-
-enum class Verification {
-    unknown,
-    verified_in_game,
-    verified_official,
-    observed_unchecked,
-    licensed_unverified,
-    community_unverified,
-    estimate,
-};
+enum class Verification { unknown, verified_in_game, verified_official, observed_unchecked,
+    licensed_unverified, community_unverified, estimate };
 enum class Confidence { low, medium, high };
 enum class Support { full, partial, estimated, unsupported };
 enum class Compatibility { unknown, all_vehicles, selected_vehicles };
-
-template <typename T>
-struct Field {
+template <typename T> struct Field {
     T value{};
     bool present = false;
     Verification verification = Verification::unknown;
     Confidence confidence = Confidence::low;
-    // Optional embedded sources. Legacy four-member aggregate initializers remain valid.
-    std::vector<FieldSource> provenance;
 };
 struct CurvePoint { double rpm = 0.0; Field<double> value; };
-
 struct Vehicle {
     std::string vehicle_id;
     std::string game_id;
@@ -68,10 +53,9 @@ struct Vehicle {
     std::vector<CurvePoint> power_curve;
     std::vector<CurvePoint> torque_curve;
     std::vector<std::string> available_upgrade_ids;
-    // Vehicle identity/version and per-field evidence travel with the record.
+    // FieldSource entries are keyed by field_name and stored with the vehicle.
     VehicleEvidence evidence;
 };
-
 struct UpgradeEffect {
     Field<double> power_w;
     Field<double> torque_nm;
@@ -138,7 +122,7 @@ struct ConfigurationSnapshot {
     std::vector<std::string> errors;
     Support support = Support::unsupported;
     std::string configuration_hash;
-    // Separate from structural validity; never inferred from legacy source labels.
+    // Explicit gate: legacy structural resolution cannot certify production readiness.
     bool production_ready = false;
 };
 class Engine {
@@ -148,17 +132,12 @@ public:
     bool validate_configuration(const std::string& vehicle_id,
                                 const std::vector<std::string>& selected_upgrades,
                                 std::vector<std::string>* errors) const;
-    // Legacy structural path, never production certified.
-    ConfigurationSnapshot resolve_configuration(
-        const std::string& vehicle_id,
+    ConfigurationSnapshot resolve_configuration(const std::string& vehicle_id,
         const std::vector<std::string>& selected_upgrades) const;
-    // Evidence-aware path: explicit evidence overrides embedded vehicle evidence.
-    ConfigurationSnapshot resolve_configuration(
-        const std::string& vehicle_id,
+    ConfigurationSnapshot resolve_configuration(const std::string& vehicle_id,
         const std::vector<std::string>& selected_upgrades,
         const std::vector<VehicleEvidence>& evidence) const;
-    static std::vector<CalculationAssessment> assess_calculations(
-        const ConfigurationSnapshot& snapshot);
+    static std::vector<CalculationAssessment> assess_calculations(const ConfigurationSnapshot& snapshot);
     static std::string configuration_serialization(const ConfigurationSnapshot& snapshot);
     static std::string configuration_hash(const ConfigurationSnapshot& snapshot);
 private:
