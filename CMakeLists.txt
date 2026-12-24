@@ -18,6 +18,7 @@ add_library(vectrune_core
   core/src/catalog.cpp
   core/src/calculations.cpp
   core/src/validation.cpp
+  core/src/tuning_engine.cpp
   core/src/abi.cpp
 )
 target_include_directories(vectrune_core PUBLIC core/include)
@@ -58,11 +59,15 @@ target_compile_options(vr_abi_test PRIVATE -Wall -Wextra -Wpedantic -Werror -std
 
 add_executable(vr_catalog_tests core/tests/test_catalog.cpp)
 add_executable(vr_heuristic_tests core/tests/test_heuristics.cpp)
+add_executable(vr_tuning_tests core/tests/test_tuning_engine.cpp)
 target_link_libraries(vr_heuristic_tests PRIVATE vectrune_core)
+target_link_libraries(vr_tuning_tests PRIVATE vectrune_core)
 target_link_libraries(vr_catalog_tests PRIVATE vectrune_core)
 target_compile_options(vr_catalog_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+target_compile_options(vr_tuning_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
 
 add_test(NAME core_tests COMMAND vr_core_tests)
 add_test(NAME abi_c11 COMMAND vr_abi_test)
 add_test(NAME catalog_tests COMMAND vr_catalog_tests)
 add_test(NAME heuristic_tests COMMAND vr_heuristic_tests)
+add_test(NAME tuning_engine_tests COMMAND vr_tuning_tests)

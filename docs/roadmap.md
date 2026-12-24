@@ -1,6 +1,6 @@
 # Vectrune Development Roadmap
 
-Status: **P3 verified-data exit is not met (0 verified). P5 calculation readiness is documented; no calculation is release eligible. See docs/phase-5/engineering-status.md.**
+Status: **P3 verified-data exit is not met (0 verified). P5 calculation readiness is documented; no calculation is release eligible. Phase 6 core tuning engine architecture advanced with structured TuneResult, discipline objectives, explicit missing-input reporting, and constraint validation. All outputs remain heuristic/estimated. See docs/phase-6/engineering-status.md.**
 Sizes (S/M/L) are relative effort, not calendar dates. Dates should be set only after Phase 1 evidence is in.
 
 ## Principles
