@@ -2,6 +2,7 @@
 #define VECTRUNE_INTEGRITY_HPP
 
 #include "vectrune/catalog.hpp"
+#include "vectrune/provenance.hpp"
 #include <cmath>
 #include <set>
 #include <string>
@@ -9,40 +10,12 @@
 
 namespace vectrune {
 
-// Independent of legacy Verification; never infer evidence from a legacy label.
-enum class EvidenceStatus { verified, corroborated, unverified, conflicting, unsupported };
 enum class IntegritySeverity { error, warning, low_confidence };
-
-struct FieldSource {
-    std::string field_name;
-    std::string source_id;
-    std::string reference;
-    std::string source_type;
-    std::string retrieved_on; // YYYY-MM-DD
-    std::string verification_method;
-    std::string reviewer;
-    std::string conflict_notes;
-    std::string unit;
-    bool automated = false;
-    Confidence confidence = Confidence::low;
-    EvidenceStatus status = EvidenceStatus::unverified;
-};
-
-struct VehicleEvidence {
-    std::string vehicle_id;
-    std::string game_version;
-    std::string variant;
-    int schema_version = 1;
-    EvidenceStatus status = EvidenceStatus::unverified;
-    std::vector<FieldSource> sources;
-};
-
 struct IntegrityIssue {
     IntegritySeverity severity;
     std::string code;
     std::string path;
 };
-
 struct IntegrityReport {
     std::vector<IntegrityIssue> issues;
     bool structurally_valid() const {
@@ -57,7 +30,6 @@ struct IntegrityReport {
         return true;
     }
 };
-
 inline bool valid_retrieval_date(const std::string& s) {
     if (s.size() != 10 || s[4] != '-' || s[7] != '-') return false;
     for (std::size_t i = 0; i < s.size(); ++i)
@@ -70,7 +42,6 @@ inline bool valid_retrieval_date(const std::string& s) {
                         31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
     return d <= days[m - 1];
 }
-
 inline IntegrityReport validate_vehicle_evidence(const Vehicle& vehicle,
                                                   const VehicleEvidence& evidence) {
     IntegrityReport result;
@@ -110,9 +81,46 @@ inline IntegrityReport validate_vehicle_evidence(const Vehicle& vehicle,
         add(IntegritySeverity::error, "gear_count_mismatch", "gear_ratios");
     for (std::size_t i = 0; i < vehicle.gear_ratios.size(); ++i)
         positive(vehicle.gear_ratios[i], "gear_ratios." + std::to_string(i));
-    std::set<std::string> fields;
+
+    // A field's source must describe the actual field and canonical storage unit.
+    std::set<std::string> required;
+    const auto require = [&](bool present, const std::string& name) {
+        if (present) required.insert(name);
+    };
+    require(vehicle.drivetrain.present, "drivetrain");
+    require(vehicle.weight_kg.present, "weight_kg");
+    require(vehicle.front_weight_pct.present, "front_weight_pct");
+    require(vehicle.power_w.present, "power_w");
+    require(vehicle.torque_nm.present, "torque_nm");
+    require(vehicle.displacement_l.present, "displacement_l");
+    require(vehicle.engine_type.present, "engine_type");
+    require(vehicle.aspiration.present, "aspiration");
+    require(vehicle.wheelbase_m.present, "wheelbase_m");
+    require(vehicle.front_track_m.present, "front_track_m");
+    require(vehicle.rear_track_m.present, "rear_track_m");
+    require(vehicle.tire_diameter_m.present, "tire_diameter_m");
+    require(vehicle.redline_rpm.present, "redline_rpm");
+    require(vehicle.final_drive_ratio.present, "final_drive_ratio");
+    require(vehicle.front_tire_size.present, "front_tire_size");
+    require(vehicle.rear_tire_size.present, "rear_tire_size");
+    require(vehicle.front_tire_compound.present, "front_tire_compound");
+    require(vehicle.rear_tire_compound.present, "rear_tire_compound");
+    require(vehicle.gear_count.present, "gear_count");
+    require(vehicle.gearbox.present, "gearbox");
+    require(vehicle.differential.present, "differential");
+    require(vehicle.suspension.present, "suspension");
+    require(vehicle.brakes.present, "brakes");
+    require(vehicle.aero.present, "aero");
+    for (std::size_t i = 0; i < vehicle.gear_ratios.size(); ++i)
+        require(vehicle.gear_ratios[i].present, "gear_ratios." + std::to_string(i));
+    for (std::size_t i = 0; i < vehicle.power_curve.size(); ++i)
+        require(vehicle.power_curve[i].value.present, "power_curve." + std::to_string(i));
+    for (std::size_t i = 0; i < vehicle.torque_curve.size(); ++i)
+        require(vehicle.torque_curve[i].value.present, "torque_curve." + std::to_string(i));
+
+    std::set<std::string> sourced;
     for (const auto& source : evidence.sources) {
-        if (source.field_name.empty() || !fields.insert(source.field_name).second)
+        if (source.field_name.empty() || !sourced.insert(source.field_name).second)
             add(IntegritySeverity::error, "duplicate_or_missing_field_source", source.field_name);
         if (source.source_id.empty() || source.source_type.empty() ||
             source.verification_method.empty() || !valid_retrieval_date(source.retrieved_on))
@@ -122,18 +130,38 @@ inline IntegrityReport validate_vehicle_evidence(const Vehicle& vehicle,
             add(IntegritySeverity::error, "untraceable_claim", source.field_name);
         if (source.status == EvidenceStatus::conflicting && source.conflict_notes.empty())
             add(IntegritySeverity::error, "missing_conflict_notes", source.field_name);
-        if (source.status != EvidenceStatus::verified)
+        if (source.confidence_level < 0 || source.confidence_level > 2)
+            add(IntegritySeverity::error, "invalid_source_confidence", source.field_name);
+        const auto unit_is = [&](const std::string& name, const std::string& unit) {
+            if (source.field_name == name && source.unit != unit)
+                add(IntegritySeverity::error, "invalid_unit", source.field_name);
+        };
+        unit_is("weight_kg", "kg");
+        unit_is("front_weight_pct", "percent");
+        unit_is("power_w", "W");
+        unit_is("torque_nm", "Nm");
+        unit_is("displacement_l", "L");
+        unit_is("wheelbase_m", "m");
+        unit_is("front_track_m", "m");
+        unit_is("rear_track_m", "m");
+        unit_is("tire_diameter_m", "m");
+        unit_is("redline_rpm", "rpm");
+        unit_is("final_drive_ratio", "ratio");
+        unit_is("gear_count", "count");
+        if (source.status != EvidenceStatus::verified || source.confidence_level != 2)
             add(IntegritySeverity::low_confidence, "field_not_verified", source.field_name);
     }
     if (evidence.sources.empty())
         add(IntegritySeverity::error, "missing_provenance", "evidence.sources");
-    // Fail closed: even a verified label cannot establish complete field coverage.
-    add(IntegritySeverity::low_confidence, "field_coverage_not_established", "evidence.sources");
+    for (const auto& name : required)
+        if (!sourced.count(name))
+            add(IntegritySeverity::low_confidence, "missing_field_provenance", name);
+    // Coverage is necessary, not sufficient: no independent authenticity validation exists yet.
+    add(IntegritySeverity::low_confidence, "independent_verification_pending", "evidence");
     if (evidence.status != EvidenceStatus::verified)
         add(IntegritySeverity::low_confidence, "vehicle_not_verified", "evidence.status");
     return result;
 }
-
 inline IntegrityReport validate_catalog_integrity(const Catalog& catalog,
                                                    const std::vector<VehicleEvidence>& evidence) {
     IntegrityReport result;
@@ -160,6 +188,5 @@ inline IntegrityReport validate_catalog_integrity(const Catalog& catalog,
             result.issues.push_back({IntegritySeverity::warning, "orphan_evidence", item.vehicle_id});
     return result;
 }
-
 } // namespace vectrune
 #endif
