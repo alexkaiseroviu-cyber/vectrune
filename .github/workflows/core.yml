@@ -4,7 +4,7 @@ on:
   pull_request:
 jobs:
   data-validation:
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -14,14 +14,14 @@ jobs:
       - run: python3 tools/tests/test_validate_data.py
       - run: python3 tools/validate_data.py data/fixtures/valid
   core-release:
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     steps:
       - uses: actions/checkout@v4
       - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build -j4
       - run: ctest --test-dir build --output-on-failure
   core-sanitizers:
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     steps:
       - uses: actions/checkout@v4
       - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DVR_SANITIZE=ON
