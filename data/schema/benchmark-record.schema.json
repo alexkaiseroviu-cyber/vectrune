@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vectrune.local/schema/v1/benchmark-record.schema.json",
+  "title": "Vectrune benchmark record (recorded comparison evidence)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_type", "schema_version", "benchmark_record_id", "protocol_id",
+    "protocol_version", "discipline", "record_class", "verification_status",
+    "minimum_attempts", "revision", "provenance", "game", "vehicle", "tunes",
+    "environment", "primary_metric", "baseline_attempts", "candidate_attempts",
+    "limitations"
+  ],
+  "properties": {
+    "record_type": { "const": "benchmark_record" },
+    "schema_version": { "const": 1 },
+    "benchmark_record_id": { "type": "string", "minLength": 1 },
+    "protocol_id": { "type": "string", "minLength": 1 },
+    "protocol_version": { "type": "integer", "minimum": 1 },
+    "discipline": {
+      "enum": ["acceleration", "braking", "cornering", "circuit", "drag", "drift", "off_road"]
+    },
+    "record_class": {
+      "enum": [
+        "synthetic_fixture", "community_observation",
+        "unverified_user_submission", "internal_observation",
+        "independently_verified"
+      ]
+    },
+    "verification_status": {
+      "enum": [
+        "unknown", "synthetic_test", "community_unverified",
+        "unverified_submission", "observed_unchecked", "second_checked",
+        "independently_verified"
+      ]
+    },
+    "minimum_attempts": { "type": "integer", "minimum": 1 },
+    "revision": { "type": "integer", "minimum": 1 },
+    "revision_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["revision", "date", "note"],
+        "properties": {
+          "revision": { "type": "integer", "minimum": 1 },
+          "date": { "type": "string", "minLength": 1 },
+          "note": { "type": "string", "minLength": 1 },
+          "source_sha256": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_type", "source_id", "source_date", "recorded_by", "notes", "second_check"],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "synthetic_test", "community_submission", "user_submission",
+            "internal_test", "independent_verification"
+          ]
+        },
+        "source_id": { "type": "string", "minLength": 1 },
+        "source_date": { "type": "string", "minLength": 1 },
+        "recorded_by": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string", "minLength": 1 },
+        "second_check": { "type": ["string", "null"] }
+      }
+    },
+    "game": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["game_id", "game_version"],
+      "properties": {
+        "game_id": { "type": "string", "minLength": 1 },
+        "game_version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "vehicle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseline", "candidate"],
+      "properties": {
+        "baseline": { "$ref": "#/$defs/vehicle_ref" },
+        "candidate": { "$ref": "#/$defs/vehicle_ref" }
+      }
+    },
+    "tunes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseline", "candidate"],
+      "properties": {
+        "baseline": { "$ref": "#/$defs/tune_snapshot" },
+        "candidate": { "$ref": "#/$defs/tune_snapshot" }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "track_or_location", "route_or_corner", "weather", "surface",
+        "driving_assists", "controller_configuration", "driver_id",
+        "measurement_source", "test_procedure_version"
+      ],
+      "properties": {
+        "track_or_location": { "type": "string", "minLength": 1 },
+        "route_or_corner": { "type": "string", "minLength": 1 },
+        "weather": { "type": "string", "minLength": 1 },
+        "surface": { "type": "string", "minLength": 1 },
+        "driving_assists": { "type": "string", "minLength": 1 },
+        "controller_configuration": { "type": "string", "minLength": 1 },
+        "driver_id": { "type": "string", "minLength": 1 },
+        "measurement_source": { "type": "string", "minLength": 1 },
+        "test_procedure_version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "primary_metric": { "$ref": "#/$defs/metric_spec" },
+    "auxiliary_metrics": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/metric_spec" }
+    },
+    "baseline_attempts": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/attempt" }
+    },
+    "candidate_attempts": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/attempt" }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "metric_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric_id", "unit", "direction", "minimum_practical_difference", "threshold_basis"
+      ],
+      "properties": {
+        "metric_id": { "type": "string", "minLength": 1 },
+        "unit": { "type": "string", "minLength": 1 },
+        "direction": {
+          "enum": ["lower_is_better", "higher_is_better", "not_ordered"]
+        },
+        "minimum_practical_difference": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "threshold_basis": { "type": "string", "minLength": 1 }
+      }
+    },
+    "vehicle_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vehicle_id", "installed_upgrades", "configuration_hash"],
+      "properties": {
+        "vehicle_id": { "type": "string", "minLength": 1 },
+        "installed_upgrades": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "configuration_hash": { "type": "string", "minLength": 1 }
+      }
+    },
+    "tune_parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parameter_id", "value", "unit"],
+      "properties": {
+        "parameter_id": { "type": "string", "minLength": 1 },
+        "value": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1 },
+        "support": { "enum": ["full", "partial", "estimated", "unsupported"] },
+        "confidence": { "enum": ["low", "medium", "high"] }
+      }
+    },
+    "tune_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tune_id", "tune_hash", "algorithm_version", "dataset_version", "parameters"],
+      "properties": {
+        "tune_id": { "type": "string", "minLength": 1 },
+        "tune_hash": { "type": "string", "minLength": 1 },
+        "algorithm_version": { "type": "string", "minLength": 1 },
+        "dataset_version": { "type": "string", "minLength": 1 },
+        "parameters": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/tune_parameter" }
+        }
+      }
+    },
+    "attempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attempt_id", "run_number", "valid", "exclusion_reason", "measurements", "notes"],
+      "properties": {
+        "attempt_id": { "type": "string", "minLength": 1 },
+        "run_number": { "type": "integer", "minimum": 1 },
+        "valid": { "type": "boolean" },
+        "exclusion_reason": { "type": ["string", "null"] },
+        "measurements": {
+          "type": "object",
+          "additionalProperties": { "type": "number" }
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "record_type": "benchmark_protocol",
+  "schema_version": 1,
+  "protocol_id": "offroad-surface-loop",
+  "protocol_version": 1,
+  "title": "Off-road surface loop",
+  "discipline": "off_road",
+  "status": "procedure_only_untested",
+  "objective": "Measure traction, stability, acceleration, braking, suspension behavior, and control consistency across a defined off-road loop and surface.",
+  "primary_metric": {
+    "metric_id": "surface_loop_time_s",
+    "unit": "s",
+    "direction": "lower_is_better",
+    "minimum_practical_difference": 0.1,
+    "threshold_basis": "Provisional development default of 0.1 s; not validated by a driver study and must be revised from measured repeatability."
+  },
+  "secondary_metrics": [
+    {
+      "metric_id": "braking_distance_surface_m",
+      "unit": "m",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Surface-specific diagnostic metric; no universal threshold."
+    },
+    {
+      "metric_id": "mean_wheel_slip_ratio",
+      "unit": "ratio",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Traction diagnostic only; lower slip is not universally better on loose surfaces."
+    },
+    {
+      "metric_id": "yaw_rate_variability",
+      "unit": "rad/s",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Stability diagnostic only; no universal threshold."
+    },
+    {
+      "metric_id": "suspension_travel_max_m",
+      "unit": "m",
+      "direction": "not_ordered",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Observation only; more or less travel is not inherently better without context."
+    },
+    {
+      "metric_id": "control_consistency_cv",
+      "unit": "ratio",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Consistency diagnostic only; no universal CV limit."
+    }
+  ],
+  "measurement_sources": [
+    "Data Out telemetry where the game exposes it: Speed, TimestampMS, TireSlipRatio, SuspensionTravelMeters, AngularVelocityY, DistanceTraveled (units and game support must be confirmed)",
+    "Manual fallback: fixed loop markers plus video timing and observer notes; record exact surface type"
+  ],
+  "test_environment": {
+    "description": "One named off-road loop or fixed route with recorded surface type(s), weather, and markers; availability must be confirmed for the selected game.",
+    "fixed_conditions": [
+      "same game build, vehicle, upgrades, tires, tune, assists, controller, and driver",
+      "same route, markers, direction, surface(s), weather, and time of day",
+      "same tire state and warm-up",
+      "same driving line and speed procedure"
+    ],
+    "variable_conditions": [
+      "surface state variation (mud, gravel, dirt, ruts)",
+      "tire wear and damage",
+      "traffic or game-world hazards must be recorded"
+    ]
+  },
+  "procedure_steps": [
+    "Confirm the selected game and vehicle actually expose the route and relevant telemetry; record any unavailable fields.",
+    "Record the exact route, surface(s), game build, vehicle, upgrades, tune, assists, controller, driver, and tire state.",
+    "Run the fixed loop using the same entry, line, and markers for each attempt.",
+    "Capture telemetry or video covering the loop, including any braking and suspension observations.",
+    "Record every attempt, surface condition, exclusion, and observer note.",
+    "Repeat on baseline then candidate tune without changing unrelated parameters.",
+    "Compare only equivalent surface and weather conditions; do not attribute surface differences to tuning."
+  ],
+  "minimum_attempts": 3,
+  "attempt_validity_rules": [
+    "same route, surface(s), direction, and markers",
+    "no reset, collision, or shortcut",
+    "complete loop time captured",
+    "recorded surface and weather match the other arm"
+  ],
+  "controls": [
+    "only the candidate tune may change between arms; vehicle and upgrades must match",
+    "same driver, controller, assists, surface, weather, tire state, and route",
+    "record every attempt and exclusion reason"
+  ],
+  "unavailable_or_subjective_metrics": [
+    "Off-road surface identification, tire compound, and damage are not exposed by Data Out and must be recorded manually.",
+    "Game support for a given off-road route and telemetry layout must be confirmed; if unavailable, the benchmark cannot run."
+  ],
+  "limitations": [
+    "The protocol is untested in-game; no real-game evidence exists yet.",
+    "Off-road telemetry support varies by game and must be confirmed before use.",
+    "Surface variability is large; matched conditions and documented limitations are mandatory.",
+    "The 0.1 s practical threshold is provisional and not validated by a driver study."
+  ]
+}

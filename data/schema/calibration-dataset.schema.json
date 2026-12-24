@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vectrune.local/schema/v1/calibration-dataset.schema.json",
+  "title": "Vectrune calibration dataset manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_type", "schema_version", "dataset_version", "release_eligible",
+    "included_benchmark_ids", "excluded_benchmark_ids", "exclusion_reasons",
+    "algorithm_versions", "protocol_versions", "source_records", "limitations"
+  ],
+  "properties": {
+    "record_type": { "const": "calibration_dataset" },
+    "schema_version": { "const": 1 },
+    "dataset_version": { "type": "string", "minLength": 1 },
+    "release_eligible": { "type": "boolean" },
+    "included_benchmark_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "excluded_benchmark_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "exclusion_reasons": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "algorithm_versions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "protocol_versions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "source_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["benchmark_record_id", "revision", "content_sha256"],
+        "properties": {
+          "benchmark_record_id": { "type": "string", "minLength": 1 },
+          "revision": { "type": "integer", "minimum": 1 },
+          "content_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

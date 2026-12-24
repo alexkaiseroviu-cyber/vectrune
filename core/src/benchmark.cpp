@@ -1136,7 +1136,8 @@ TuneRegressionReport compare_tune_results(const TuneResult& previous,
         const bool changed_presence = change.present_before != change.present_after;
         if (changed_value || changed_presence) report.parameter_changes.push_back(change);
         if (before && after) {
-            if (static_cast<int>(after->support) < static_cast<int>(before->support)) {
+            // Support enumerates best-to-worst: full, partial, estimated, unsupported.
+            if (static_cast<int>(after->support) > static_cast<int>(before->support)) {
                 add_unique(&report.support_changes, id);
                 report.regression_detected = true;
             }

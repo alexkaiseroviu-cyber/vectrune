@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vectrune.local/schema/v1/telemetry-session.schema.json",
+  "title": "Vectrune telemetry session summary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_type", "schema_version", "source", "completeness", "signals",
+    "derived_metrics", "notes"
+  ],
+  "properties": {
+    "record_type": { "const": "telemetry_session" },
+    "schema_version": { "const": 1 },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packet_count", "valid_packet_count", "invalid_packet_count", "layouts",
+        "layout_statuses", "invalid_packet_errors"
+      ],
+      "properties": {
+        "packet_count": { "type": "integer", "minimum": 0 },
+        "valid_packet_count": { "type": "integer", "minimum": 0 },
+        "invalid_packet_count": { "type": "integer", "minimum": 0 },
+        "layouts": { "type": "array", "items": { "type": "string" } },
+        "layout_statuses": { "type": "array", "items": { "type": "string" } },
+        "invalid_packet_errors": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "completeness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "complete", "flags", "duration_s", "max_gap_ms", "max_gap_threshold_ms",
+        "race_on_samples", "race_off_samples", "timestamp_wrap_events",
+        "non_monotonic_timestamps", "duplicate_timestamps"
+      ],
+      "properties": {
+        "complete": { "type": "boolean" },
+        "flags": { "type": "array", "items": { "type": "string" } },
+        "duration_s": { "type": ["number", "null"] },
+        "max_gap_ms": { "type": ["number", "null"] },
+        "max_gap_threshold_ms": { "type": "number" },
+        "race_on_samples": { "type": "integer", "minimum": 0 },
+        "race_off_samples": { "type": "integer", "minimum": 0 },
+        "timestamp_wrap_events": { "type": "integer", "minimum": 0 },
+        "non_monotonic_timestamps": { "type": "integer", "minimum": 0 },
+        "duplicate_timestamps": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["available", "unavailable"],
+      "properties": {
+        "available": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["count", "unit", "unit_status", "min", "max", "mean"],
+            "properties": {
+              "count": { "type": "integer", "minimum": 0 },
+              "unit": { "type": "string" },
+              "unit_status": { "type": "string" },
+              "min": { "type": "number" },
+              "max": { "type": "number" },
+              "mean": { "type": "number" }
+            }
+          }
+        },
+        "unavailable": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["field", "reason"],
+            "properties": {
+              "field": { "type": "string" },
+              "reason": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "derived_metrics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["available", "value", "unit", "source", "unit_status", "note"],
+        "properties": {
+          "available": { "type": "boolean" },
+          "value": { "type": ["number", "null"] },
+          "unit": { "type": "string" },
+          "source": { "type": "string" },
+          "unit_status": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

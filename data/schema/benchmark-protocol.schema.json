@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vectrune.local/schema/v1/benchmark-protocol.schema.json",
+  "title": "Vectrune benchmark protocol (procedure definition)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_type", "schema_version", "protocol_id", "protocol_version", "title",
+    "discipline", "status", "objective", "primary_metric", "measurement_sources",
+    "test_environment", "procedure_steps", "minimum_attempts",
+    "attempt_validity_rules", "controls", "limitations"
+  ],
+  "properties": {
+    "record_type": { "const": "benchmark_protocol" },
+    "schema_version": { "const": 1 },
+    "protocol_id": { "type": "string", "minLength": 1 },
+    "protocol_version": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "discipline": {
+      "enum": ["acceleration", "braking", "cornering", "circuit", "drag", "drift", "off_road"]
+    },
+    "status": {
+      "enum": ["procedure_only_untested"],
+      "description": "Protocols are test definitions only; they never assert that a test was run."
+    },
+    "objective": { "type": "string", "minLength": 1 },
+    "primary_metric": { "$ref": "#/$defs/metric_spec" },
+    "secondary_metrics": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/metric_spec" }
+    },
+    "measurement_sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "test_environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "fixed_conditions", "variable_conditions"],
+      "properties": {
+        "description": { "type": "string", "minLength": 1 },
+        "fixed_conditions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "variable_conditions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "procedure_steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "minimum_attempts": { "type": "integer", "minimum": 1 },
+    "attempt_validity_rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "controls": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "unavailable_or_subjective_metrics": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "$defs": {
+    "metric_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric_id", "unit", "direction", "minimum_practical_difference", "threshold_basis"
+      ],
+      "properties": {
+        "metric_id": { "type": "string", "minLength": 1 },
+        "unit": { "type": "string", "minLength": 1 },
+        "direction": {
+          "enum": ["lower_is_better", "higher_is_better", "not_ordered"]
+        },
+        "minimum_practical_difference": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "threshold_basis": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

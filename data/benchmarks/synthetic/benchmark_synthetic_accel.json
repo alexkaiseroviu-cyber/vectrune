@@ -1,0 +1,159 @@
+{
+  "record_type": "benchmark_record",
+  "schema_version": 1,
+  "benchmark_record_id": "bm-synthetic-accel-0001",
+  "protocol_id": "accel-0-100-kmh",
+  "protocol_version": 1,
+  "discipline": "acceleration",
+  "record_class": "synthetic_fixture",
+  "verification_status": "synthetic_test",
+  "minimum_attempts": 3,
+  "revision": 1,
+  "revision_history": [
+    {
+      "revision": 1,
+      "date": "2026-12-24",
+      "note": "Initial synthetic fixture for software tests; not real-game evidence.",
+      "source_sha256": null
+    }
+  ],
+  "provenance": {
+    "source_type": "synthetic_test",
+    "source_id": "vectrune-tools-test-fixture",
+    "source_date": "2026-12-24",
+    "recorded_by": "vectrune synthetic fixture builder",
+    "notes": "Fabricated only for deterministic software tests. Not measured in any game.",
+    "second_check": null
+  },
+  "game": {
+    "game_id": "SYNTH-FM2023",
+    "game_version": "synthetic-build-1"
+  },
+  "vehicle": {
+    "baseline": {
+      "vehicle_id": "synthetic-test-vehicle",
+      "installed_upgrades": [],
+      "configuration_hash": "synthetic-config-hash-0001"
+    },
+    "candidate": {
+      "vehicle_id": "synthetic-test-vehicle",
+      "installed_upgrades": [],
+      "configuration_hash": "synthetic-config-hash-0001"
+    }
+  },
+  "tunes": {
+    "baseline": {
+      "tune_id": "synthetic-baseline-tune",
+      "tune_hash": "synthetic-tune-hash-baseline",
+      "algorithm_version": "heuristics-v2",
+      "dataset_version": "synthetic-dataset-v1",
+      "parameters": [
+        {"parameter_id": "tire_pressure_psi", "value": 32.0, "unit": "psi", "support": "estimated", "confidence": "low"},
+        {"parameter_id": "arb_front", "value": 20.0, "unit": "abstract unit", "support": "estimated", "confidence": "low"}
+      ]
+    },
+    "candidate": {
+      "tune_id": "synthetic-candidate-tune",
+      "tune_hash": "synthetic-tune-hash-candidate",
+      "algorithm_version": "heuristics-v2",
+      "dataset_version": "synthetic-dataset-v1",
+      "parameters": [
+        {"parameter_id": "tire_pressure_psi", "value": 31.5, "unit": "psi", "support": "estimated", "confidence": "low"},
+        {"parameter_id": "arb_front", "value": 21.0, "unit": "abstract unit", "support": "estimated", "confidence": "low"}
+      ]
+    }
+  },
+  "environment": {
+    "track_or_location": "synthetic test strip (fixture)",
+    "route_or_corner": "fixed 0-100 km/h straight",
+    "weather": "synthetic dry",
+    "surface": "synthetic asphalt",
+    "driving_assists": "none",
+    "controller_configuration": "synthetic wheel",
+    "driver_id": "synthetic-driver-1",
+    "measurement_source": "synthetic_test_fixture",
+    "test_procedure_version": "1"
+  },
+  "primary_metric": {
+    "metric_id": "time_0_100_kmh",
+    "unit": "s",
+    "direction": "lower_is_better",
+    "minimum_practical_difference": 0.05,
+    "threshold_basis": "Provisional development default of 0.05 s from the protocol; not validated by a driver study."
+  },
+  "auxiliary_metrics": [
+    {
+      "metric_id": "peak_wheelspin_slip_ratio",
+      "unit": "ratio",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Synthetic fixture carries no auxiliary measurements."
+    }
+  ],
+  "baseline_attempts": [
+    {
+      "attempt_id": "b1",
+      "run_number": 1,
+      "valid": true,
+      "exclusion_reason": null,
+      "measurements": {"time_0_100_kmh": 5.42},
+      "notes": "synthetic fixture value"
+    },
+    {
+      "attempt_id": "b2",
+      "run_number": 2,
+      "valid": true,
+      "exclusion_reason": null,
+      "measurements": {"time_0_100_kmh": 5.44},
+      "notes": "synthetic fixture value"
+    },
+    {
+      "attempt_id": "b3",
+      "run_number": 3,
+      "valid": true,
+      "exclusion_reason": null,
+      "measurements": {"time_0_100_kmh": 5.43},
+      "notes": "synthetic fixture value"
+    },
+    {
+      "attempt_id": "b4",
+      "run_number": 4,
+      "valid": false,
+      "exclusion_reason": "synthetic collision example; fixture only",
+      "measurements": {},
+      "notes": "included to exercise excluded-attempt handling"
+    }
+  ],
+  "candidate_attempts": [
+    {
+      "attempt_id": "c1",
+      "run_number": 1,
+      "valid": true,
+      "exclusion_reason": null,
+      "measurements": {"time_0_100_kmh": 5.21},
+      "notes": "synthetic fixture value"
+    },
+    {
+      "attempt_id": "c2",
+      "run_number": 2,
+      "valid": true,
+      "exclusion_reason": null,
+      "measurements": {"time_0_100_kmh": 5.22},
+      "notes": "synthetic fixture value"
+    },
+    {
+      "attempt_id": "c3",
+      "run_number": 3,
+      "valid": true,
+      "exclusion_reason": null,
+      "measurements": {"time_0_100_kmh": 5.23},
+      "notes": "synthetic fixture value"
+    }
+  ],
+  "limitations": [
+    "Synthetic fixture for software testing only; NOT real-game evidence.",
+    "Values are fabricated for deterministic tooling tests, not measured in any game.",
+    "A synthetic record can never be promoted to calibration evidence."
+  ],
+  "notes": "Synthetic acceleration benchmark fixture. Not real-game evidence."
+}

@@ -1,0 +1,96 @@
+{
+  "record_type": "benchmark_protocol",
+  "schema_version": 1,
+  "protocol_id": "brake-100-0",
+  "protocol_version": 1,
+  "title": "100-0 km/h braking and stability",
+  "discipline": "braking",
+  "status": "procedure_only_untested",
+  "objective": "Measure braking distance, braking consistency, straight-line stability, and observable lockup behavior without assuming that more brake pressure or a particular balance improves braking.",
+  "primary_metric": {
+    "metric_id": "braking_distance_100_0_m",
+    "unit": "m",
+    "direction": "lower_is_better",
+    "minimum_practical_difference": 0.5,
+    "threshold_basis": "Provisional development default of 0.5 m; not validated by a driver study and must be revised from measured repeatability."
+  },
+  "secondary_metrics": [
+    {
+      "metric_id": "braking_time_100_0_s",
+      "unit": "s",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "No practical threshold configured; diagnostic metric only."
+    },
+    {
+      "metric_id": "braking_yaw_rate_variability",
+      "unit": "rad/s",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Stability indicator only; no universal threshold."
+    },
+    {
+      "metric_id": "lockup_event_count",
+      "unit": "count",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Observable telemetry slip event count; lockup detectability depends on telemetry units being confirmed."
+    },
+    {
+      "metric_id": "corner_entry_balance_rating",
+      "unit": "ordinal",
+      "direction": "not_ordered",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Subjective driver rating recorded separately; never combined into the primary score."
+    }
+  ],
+  "measurement_sources": [
+    "Data Out telemetry: Speed, TimestampMS, DistanceTraveled, Brake, TireSlipRatio, AngularVelocityY (units must be confirmed)",
+    "Manual fallback: fixed track marker plus video/HUD timing; record marker position"
+  ],
+  "test_environment": {
+    "description": "Fixed straight braking zone on a named track, same direction, weather, surface, and tire state.",
+    "fixed_conditions": [
+      "same game build, vehicle, upgrades, tires, tune, and assist settings",
+      "same braking point marker, approach speed, and direction",
+      "same surface, weather, and tire warm-up procedure",
+      "same driver and braking input method"
+    ],
+    "variable_conditions": [
+      "tire temperature and wear at the start of each run",
+      "driver brake-release timing",
+      "game traffic or surface state changes must be recorded"
+    ]
+  },
+  "procedure_steps": [
+    "Record vehicle, upgrades, tune, game build, assists, and tire state.",
+    "Accelerate to the target approach speed on the same line for every attempt.",
+    "Begin full braking at the fixed marker without steering input; hold the vehicle straight.",
+    "Capture telemetry or video from the approach through standstill.",
+    "Record the stopping marker or derive distance from telemetry; mark attempts valid or excluded with a reason.",
+    "Repeat on the baseline tune, then the candidate tune, without changing unrelated parameters.",
+    "Do not conclude that increased brake pressure or a particular brake balance is better without measured outcomes."
+  ],
+  "minimum_attempts": 3,
+  "attempt_validity_rules": [
+    "approach speed reaches the target band before braking begins",
+    "braking starts at the same marker or position within the recorded tolerance",
+    "no steering correction, collision, or off-track excursion",
+    "vehicle reaches a stop and the full interval is captured"
+  ],
+  "controls": [
+    "only the candidate tune may change between arms; vehicle and upgrades must match",
+    "same driver, controller, assists, surface, weather, and tire state",
+    "record every attempt and exclusion reason"
+  ],
+  "unavailable_or_subjective_metrics": [
+    "Brake pressure, pad compound, and tire compound are not exposed by Data Out; record garage values manually.",
+    "Corner-entry balance is subjective and requires a separately defined corner protocol."
+  ],
+  "limitations": [
+    "The protocol is untested in-game; no real-game evidence exists yet.",
+    "DistanceTraveled, Speed, and slip-ratio units are not all explicitly stated in the official field list; confirm before release claims.",
+    "Brake lockup visibility depends on telemetry slip-ratio validity and driver observation.",
+    "A single run is never conclusive; the 0.5 m threshold is provisional."
+  ]
+}

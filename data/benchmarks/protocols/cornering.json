@@ -1,0 +1,103 @@
+{
+  "record_type": "benchmark_protocol",
+  "schema_version": 1,
+  "protocol_id": "cornering-defined-sequence",
+  "protocol_version": 1,
+  "title": "Cornering on a defined corner sequence",
+  "discipline": "cornering",
+  "status": "procedure_only_untested",
+  "objective": "Evaluate corner entry, mid-corner balance, exit traction, stability, steering response, and repeatability on one fixed named corner sequence.",
+  "primary_metric": {
+    "metric_id": "corner_sequence_time_s",
+    "unit": "s",
+    "direction": "lower_is_better",
+    "minimum_practical_difference": 0.1,
+    "threshold_basis": "Provisional development default of 0.1 s; not validated by a driver study and must be revised from measured repeatability."
+  },
+  "secondary_metrics": [
+    {
+      "metric_id": "peak_lateral_accel_m_s2",
+      "unit": "m/s^2",
+      "direction": "higher_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Diagnostic metric only; acceleration units are community-documented and require confirmation."
+    },
+    {
+      "metric_id": "yaw_rate_variability",
+      "unit": "rad/s",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Stability indicator; no universal threshold."
+    },
+    {
+      "metric_id": "steering_response_time_s",
+      "unit": "s",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "No practical threshold configured; requires a defined steering-input marker."
+    },
+    {
+      "metric_id": "understeer_severity_rating",
+      "unit": "ordinal",
+      "direction": "not_ordered",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Subjective driver rating recorded separately; never combined into the primary score."
+    },
+    {
+      "metric_id": "oversteer_severity_rating",
+      "unit": "ordinal",
+      "direction": "not_ordered",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Subjective driver rating recorded separately; never combined into the primary score."
+    }
+  ],
+  "measurement_sources": [
+    "Data Out telemetry: PositionX/Y/Z, Speed, AngularVelocityY, AccelerationX/Y, TireSlipAngle, TireSlipRatio, Steering input (units must be confirmed)",
+    "Manual fallback: fixed cones/track markers plus video timing and observer notes"
+  ],
+  "test_environment": {
+    "description": "One named corner sequence with fixed entry and exit markers, same direction, surface, and weather.",
+    "fixed_conditions": [
+      "same game build, vehicle, upgrades, tires, tune, assists, and controller",
+      "same entry speed band, racing line, markers, direction, and surface",
+      "same driver and steering input style",
+      "same tire warm-up and vehicle state"
+    ],
+    "variable_conditions": [
+      "driver line deviation",
+      "tire temperature and wear",
+      "traffic or surface changes must be recorded"
+    ]
+  },
+  "procedure_steps": [
+    "Define and record the exact corner sequence, entry and exit markers, direction, and surface.",
+    "Record the vehicle, upgrades, tune, game build, assists, controller, and tire state.",
+    "Enter the sequence at the recorded speed band using the same line for every attempt.",
+    "Capture telemetry or video covering entry, mid-corner, exit, and steering input.",
+    "Record observer notes separately as subjective ratings; do not treat them as objective measurements.",
+    "Repeat attempts on baseline then candidate tune without changing unrelated parameters.",
+    "Evaluate time together with variability, traction, and stability; do not rely on one corner or one run."
+  ],
+  "minimum_attempts": 3,
+  "attempt_validity_rules": [
+    "entry speed within the pre-recorded band",
+    "no collision or off-track excursion",
+    "entry and exit markers are both crossed",
+    "same corner sequence and direction as the other attempts"
+  ],
+  "controls": [
+    "only the candidate tune may change between arms; vehicle and upgrades must match",
+    "same driver, controller, assists, line, and entry speed procedure",
+    "record every attempt and exclusion reason"
+  ],
+  "unavailable_or_subjective_metrics": [
+    "Data Out does not expose tire grip or alignment directly; understeer/oversteer ratings are subjective.",
+    "Steering response timing requires a separately defined marker and sampling check."
+  ],
+  "limitations": [
+    "The protocol is untested in-game; no real-game evidence exists yet.",
+    "Acceleration, yaw-rate, position, and steering units require confirmation before release claims.",
+    "Line and driver variability are significant; report confidence intervals and attempt validity.",
+    "The 0.1 s practical threshold is provisional and not validated by a driver study."
+  ]
+}

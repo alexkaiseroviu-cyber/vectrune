@@ -1,0 +1,94 @@
+{
+  "record_type": "benchmark_protocol",
+  "schema_version": 1,
+  "protocol_id": "drag-402m",
+  "protocol_version": 1,
+  "title": "Drag 402 m (quarter mile)",
+  "discipline": "drag",
+  "status": "procedure_only_untested",
+  "objective": "Measure launch consistency, acceleration, gear progression, wheelspin, run-to-run variability, and time to the 402 m target distance.",
+  "primary_metric": {
+    "metric_id": "elapsed_time_402m_s",
+    "unit": "s",
+    "direction": "lower_is_better",
+    "minimum_practical_difference": 0.02,
+    "threshold_basis": "Provisional development default of 0.02 s; not validated by a driver study and must be revised from measured repeatability."
+  },
+  "secondary_metrics": [
+    {
+      "metric_id": "trap_speed_kmh",
+      "unit": "km/h",
+      "direction": "higher_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Diagnostic metric only; trap speed and elapsed time can trade off."
+    },
+    {
+      "metric_id": "launch_0_60_kmh_s",
+      "unit": "s",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "No practical threshold configured; launch diagnostic only."
+    },
+    {
+      "metric_id": "peak_wheelspin_slip_ratio",
+      "unit": "ratio",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "No practical threshold configured; interpret with elapsed time."
+    },
+    {
+      "metric_id": "run_time_cv",
+      "unit": "ratio",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Consistency diagnostic only; no universal CV limit."
+    }
+  ],
+  "measurement_sources": [
+    "Data Out telemetry: DistanceTraveled, Speed, TimestampMS, Gear, TireSlipRatio (units and layout must be confirmed)",
+    "Drag strip timing display or manual video timing with recorded start and finish markers"
+  ],
+  "test_environment": {
+    "description": "Fixed 402 m drag strip or test strip with fixed start and finish lines, same direction, surface, and weather.",
+    "fixed_conditions": [
+      "same game build, vehicle, upgrades, tires, tune, assists, controller, and driver",
+      "same strip, start line, finish line, direction, surface, and weather",
+      "same launch mode, transmission mode, tire state, and warm-up",
+      "same launch input procedure"
+    ],
+    "variable_conditions": [
+      "driver reaction and shift timing",
+      "wheelspin and tire temperature variation",
+      "traffic or strip condition changes must be recorded"
+    ]
+  },
+  "procedure_steps": [
+    "Record the exact strip, game build, vehicle, upgrades, tune, assists, controller, and driver.",
+    "Stage the vehicle at the same start line with the same procedure for each run.",
+    "Launch and stay in lane until the 402 m finish line is crossed.",
+    "Capture telemetry or video covering the full run; record elapsed time and trap speed where available.",
+    "Repeat on baseline tune, then candidate tune, without changing unrelated parameters.",
+    "Report all runs, exclusions, variability, and confidence intervals; never rely on one run."
+  ],
+  "minimum_attempts": 3,
+  "attempt_validity_rules": [
+    "same start line and lane direction",
+    "no collision, lane change, or reset",
+    "finish line crossed and complete interval captured",
+    "vehicle at standstill before launch"
+  ],
+  "controls": [
+    "only the candidate tune may change between arms; vehicle and upgrades must match",
+    "same driver, controller, assists, launch mode, and surface",
+    "record every attempt and exclusion reason"
+  ],
+  "unavailable_or_subjective_metrics": [
+    "Tire temperature, compound, track prep, and gear shifts are not all exposed by Data Out; record manually where observable."
+  ],
+  "limitations": [
+    "The protocol is untested in-game; no real-game evidence exists yet.",
+    "DistanceTraveled and Speed units are community-documented; confirm before release claims.",
+    "Launch and shift timing variability can dominate small tune differences.",
+    "The 0.02 s practical threshold is provisional and not validated by a driver study."
+  ]
+}

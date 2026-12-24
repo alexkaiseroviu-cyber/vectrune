@@ -1,0 +1,96 @@
+{
+  "record_type": "benchmark_protocol",
+  "schema_version": 1,
+  "protocol_id": "accel-0-100-kmh",
+  "protocol_version": 1,
+  "title": "Standing-start 0-100 km/h acceleration",
+  "discipline": "acceleration",
+  "status": "procedure_only_untested",
+  "objective": "Measure standing-start acceleration, launch traction, wheelspin, and run-to-run consistency under a fixed launch procedure.",
+  "primary_metric": {
+    "metric_id": "time_0_100_kmh",
+    "unit": "s",
+    "direction": "lower_is_better",
+    "minimum_practical_difference": 0.05,
+    "threshold_basis": "Provisional development default of 0.05 s; not validated by a driver study and must be revised from measured repeatability."
+  },
+  "secondary_metrics": [
+    {
+      "metric_id": "time_0_200_kmh",
+      "unit": "s",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "No practical threshold configured; diagnostic metric only."
+    },
+    {
+      "metric_id": "peak_wheelspin_slip_ratio",
+      "unit": "ratio",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "No practical threshold configured; lower peak slip is not universally better and must be interpreted with launch time."
+    },
+    {
+      "metric_id": "gear_transition_count",
+      "unit": "count",
+      "direction": "not_ordered",
+      "minimum_practical_difference": null,
+      "threshold_basis": "No threshold: gear progression is contextual, not a quality score."
+    },
+    {
+      "metric_id": "run_time_cv",
+      "unit": "ratio",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Consistency diagnostic only; no universal CV limit."
+    }
+  ],
+  "measurement_sources": [
+    "Data Out telemetry: Speed, TimestampMS, TireSlipRatio, Gear, Accel (units and layout must be confirmed in-game)",
+    "Manual timing fallback: record video/HUD at fixed frame rate and measure from standstill to 100 km/h"
+  ],
+  "test_environment": {
+    "description": "Fixed straight section of a named track or test strip, same direction, same surface and weather.",
+    "fixed_conditions": [
+      "same game build, vehicle, installed upgrades, tires, and tune",
+      "same track, starting point, direction, weather, time of day, and surface",
+      "same assists, launch mode, transmission mode, and controller",
+      "same driver and launch input procedure"
+    ],
+    "variable_conditions": [
+      "run-to-run driver input timing",
+      "uncontrolled ambient traffic or game-state differences must be recorded if they occur"
+    ]
+  },
+  "procedure_steps": [
+    "Verify the vehicle, upgrades, tune values, game version, and assists are recorded exactly.",
+    "Load the fixed straight section and confirm the starting point visually or by telemetry Position/Distance.",
+    "Hold the vehicle stationary at the start with the same launch procedure each run.",
+    "Launch and hold a straight line until the target speed is exceeded.",
+    "Record the Data Out capture or video for each attempt; mark each attempt valid or excluded with a reason.",
+    "Repeat for the required attempts on the baseline tune, then apply the candidate tune and repeat under the same conditions.",
+    "Do not change other tuning parameters between arms; re-record upgrades and tune hashes if anything changes."
+  ],
+  "minimum_attempts": 3,
+  "attempt_validity_rules": [
+    "vehicle at standstill before launch (Speed <= 0.5 m/s)",
+    "no collision, off-track excursion, or significant steering correction",
+    "same starting point and direction as the other attempts",
+    "complete telemetry or video covers the full standstill-to-target interval"
+  ],
+  "controls": [
+    "only the candidate tune may change between arms; vehicle and upgrades must match",
+    "same driver and controller for both arms",
+    "same assist settings and game build",
+    "record every attempt, including excluded attempts, with the exclusion reason"
+  ],
+  "unavailable_or_subjective_metrics": [
+    "Data Out does not expose clutch bite, tire compound, or engine/transmission mode; record them manually.",
+    "Launch feel is subjective and is not part of the primary metric."
+  ],
+  "limitations": [
+    "The protocol is untested in-game; no real-game evidence exists yet.",
+    "Data Out Speed unit is community-documented (m/s) rather than stated in the official field list; confirm before release claims.",
+    "A single run must never be treated as conclusive; variability and confidence intervals are required.",
+    "The 0.05 s practical threshold is provisional and not validated by a driver study."
+  ]
+}

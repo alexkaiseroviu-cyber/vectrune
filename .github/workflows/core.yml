@@ -14,6 +14,9 @@ jobs:
       - run: python3 -m unittest discover -s tools/tests -v
       - run: python3 tools/validate_data.py data/fixtures/valid
       - run: python3 tools/dataset.py data/fixtures/valid
+      - run: python3 tools/benchmark.py validate data/benchmarks/protocols data/benchmarks/synthetic
+      - run: python3 tools/benchmark.py report data/benchmarks/synthetic/benchmark_synthetic_accel.json --out build/benchmark-report.md
+      - run: python3 tools/benchmark.py calibrate data/benchmarks --out build/calibration-dataset.json
   core-release:
     runs-on: ubuntu-latest
     steps:

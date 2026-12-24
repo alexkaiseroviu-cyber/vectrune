@@ -1,0 +1,96 @@
+{
+  "record_type": "benchmark_protocol",
+  "schema_version": 1,
+  "protocol_id": "drift-defined-section",
+  "protocol_version": 1,
+  "title": "Drift on a defined section",
+  "discipline": "drift",
+  "status": "procedure_only_untested",
+  "objective": "Measure objective drift consistency indicators on a fixed section while recording subjective controllability separately and never scoring subjective quality as an objective metric.",
+  "primary_metric": {
+    "metric_id": "drift_angle_stddev_deg",
+    "unit": "deg",
+    "direction": "lower_is_better",
+    "minimum_practical_difference": 1.0,
+    "threshold_basis": "Provisional development default of 1.0 degree; not validated by a driver study and must be revised from measured repeatability."
+  },
+  "secondary_metrics": [
+    {
+      "metric_id": "drift_initiation_time_s",
+      "unit": "s",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "No practical threshold configured; initiation timing depends on the defined entry procedure."
+    },
+    {
+      "metric_id": "spinout_count",
+      "unit": "count",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Counted observable spins; no universal acceptable count is assumed."
+    },
+    {
+      "metric_id": "transition_count",
+      "unit": "count",
+      "direction": "higher_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Context metric for the defined section; not a standalone quality score."
+    },
+    {
+      "metric_id": "subjective_control_rating",
+      "unit": "ordinal",
+      "direction": "not_ordered",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Driver-specific subjective rating recorded separately; never combined into the primary score."
+    }
+  ],
+  "measurement_sources": [
+    "Data Out telemetry: VelocityX/Y/Z, Yaw, AngularVelocityY, TireSlipAngle, TireSlipRatio, Steer, Speed, TimestampMS (units must be confirmed)",
+    "Manual fallback: fixed-section video plus driver/observer notes recorded as subjective ratings"
+  ],
+  "test_environment": {
+    "description": "Fixed named drift section with fixed entry, transition, and exit markers; same surface and weather; no traffic.",
+    "fixed_conditions": [
+      "same game build, vehicle, upgrades, tires, tune, assists, controller, and driver",
+      "same section, markers, direction, surface, weather, and tire state",
+      "same entry speed band and initiation procedure",
+      "same assist settings; drift assist state must be recorded"
+    ],
+    "variable_conditions": [
+      "driver-specific input and subjective preference",
+      "tire temperature and wear",
+      "surface state changes must be recorded"
+    ]
+  },
+  "procedure_steps": [
+    "Define and record the exact drift section with entry, transition, and exit markers.",
+    "Record the vehicle, upgrades, tune, game build, assists, controller, driver, and tire state.",
+    "Enter at the same speed band and initiate the drift using the same procedure.",
+    "Capture telemetry or video covering the entire section and transitions.",
+    "Record driver/observer subjective ratings separately; label them clearly as subjective and driver-specific.",
+    "Repeat for the minimum attempts on baseline then candidate tune without changing unrelated parameters.",
+    "Report objective indicators and subjective notes separately; do not claim objective drift quality from one run."
+  ],
+  "minimum_attempts": 5,
+  "attempt_validity_rules": [
+    "section entry and exit markers are both crossed",
+    "no collision or reset",
+    "same section, direction, and entry procedure as other attempts",
+    "recording covers the full section"
+  ],
+  "controls": [
+    "only the candidate tune may change between arms; vehicle and upgrades must match",
+    "same driver, controller, assists, section, entry speed band, and surface",
+    "record every attempt including spinouts and exclusions"
+  ],
+  "unavailable_or_subjective_metrics": [
+    "Subjective drift quality and driver confidence are not objective measurements and cannot be predicted from telemetry alone.",
+    "Tire temperature, compound, and surface condition are not all exposed by Data Out."
+  ],
+  "limitations": [
+    "The protocol is untested in-game; no real-game evidence exists yet.",
+    "Driver skill and preference dominate; results are driver-specific and require multiple trials.",
+    "Velocity, yaw, and slip-angle units are community-documented and require confirmation.",
+    "The 1.0 degree practical threshold is provisional and not validated by a driver study."
+  ]
+}

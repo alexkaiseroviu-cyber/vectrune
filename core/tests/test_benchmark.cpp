@@ -305,7 +305,7 @@ void test_tune_regression() {
     p.parameter_id = "tire_pressure_psi";
     p.value = 32.0;
     p.unit = "psi";
-    p.support = Support::estimated;
+    p.support = Support::partial;
     p.confidence = Confidence::medium;
     previous.parameters.push_back(p);
 
@@ -313,7 +313,7 @@ void test_tune_regression() {
     CHECK(!compare_tune_results(previous, current).regression_detected);
 
     current.parameters[0].value = 31.0;
-    current.parameters[0].support = Support::partial;
+    current.parameters[0].support = Support::unsupported;
     current.parameters[0].confidence = Confidence::low;
     current.missing_inputs.push_back("gear_ratios");
     current.violations.push_back({"tire_pressure_psi", "out of band", 31.0, 10.0, 60.0});

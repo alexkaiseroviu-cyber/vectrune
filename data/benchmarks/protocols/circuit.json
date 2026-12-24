@@ -1,0 +1,96 @@
+{
+  "record_type": "benchmark_protocol",
+  "schema_version": 1,
+  "protocol_id": "circuit-lap",
+  "protocol_version": 1,
+  "title": "Circuit lap time and consistency",
+  "discipline": "circuit",
+  "status": "procedure_only_untested",
+  "objective": "Measure lap time, sector time, consistency, handling stability, braking and corner-exit acceleration on one named circuit or test circuit.",
+  "primary_metric": {
+    "metric_id": "lap_time_s",
+    "unit": "s",
+    "direction": "lower_is_better",
+    "minimum_practical_difference": 0.05,
+    "threshold_basis": "Provisional development default of 0.05 s; not validated by a driver study and must be revised from measured repeatability."
+  },
+  "secondary_metrics": [
+    {
+      "metric_id": "sector_time_s",
+      "unit": "s",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Diagnostic split; sector definitions must be fixed and recorded."
+    },
+    {
+      "metric_id": "lap_time_cv",
+      "unit": "ratio",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Consistency diagnostic only; no universal CV limit."
+    },
+    {
+      "metric_id": "valid_lap_count",
+      "unit": "count",
+      "direction": "not_ordered",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Context metric; more valid laps improve confidence but are not an objective score."
+    },
+    {
+      "metric_id": "lap_time_degradation_s_per_lap",
+      "unit": "s/lap",
+      "direction": "lower_is_better",
+      "minimum_practical_difference": null,
+      "threshold_basis": "Tire/fuel/performance degradation indicator; requires enough stable laps to estimate."
+    }
+  ],
+  "measurement_sources": [
+    "Data Out telemetry: BestLap, LastLap, CurrentLap, LapNumber, Speed, TimestampMS, DistanceTraveled (lap-time units must be confirmed)",
+    "In-game timing screen or manual video lap timing with recorded start/finish line"
+  ],
+  "test_environment": {
+    "description": "One named circuit or fixed test track, same layout, direction, weather, surface, fuel load if controllable, and tire state.",
+    "fixed_conditions": [
+      "same game build, vehicle, upgrades, tires, tune, assists, controller, and driver",
+      "same track layout, direction, weather, time of day, and surface",
+      "same tire compound, fuel load if exposed, and starting tire state",
+      "same out-lap and warm-up procedure"
+    ],
+    "variable_conditions": [
+      "traffic or AI cars",
+      "tire wear, fuel burn, and track evolution across a stint",
+      "driver consistency"
+    ]
+  },
+  "procedure_steps": [
+    "Record the exact circuit, layout, direction, game build, vehicle, upgrades, tune, assists, controller, and driver.",
+    "Complete a recorded warm-up/out-lap using the same procedure for both arms.",
+    "Run at least the minimum number of timed valid laps for each arm without changing other variables.",
+    "Record every lap, including invalid laps and the exclusion reason, plus sector times where available.",
+    "Do not use a single lap as conclusive evidence; compare distributions, consistency, and confidence intervals.",
+    "Apply only the candidate tune change, verify configuration hash, and repeat in the same conditions.",
+    "If conditions change materially between arms, mark the comparison not comparable rather than attributing differences to tuning."
+  ],
+  "minimum_attempts": 3,
+  "attempt_validity_rules": [
+    "lap is completed under the recorded circuit layout and direction",
+    "no collision, reset, off-track shortcut, or significant traffic interference",
+    "lap starts from a consistent preparation procedure and is not an out-lap",
+    "full lap time is captured by telemetry or video"
+  ],
+  "controls": [
+    "only the candidate tune may change between arms; vehicle and upgrades must match",
+    "same driver, controller, assists, weather, surface, tire state, and warm-up",
+    "record every lap and all exclusions; preserve raw telemetry where practical"
+  ],
+  "unavailable_or_subjective_metrics": [
+    "Data Out does not expose all sector times directly; derive sectors only from fixed splits or record the in-game timing display.",
+    "Fuel load, tire wear state, and driving feel require manual recording or telemetry fields that may be game-version specific."
+  ],
+  "limitations": [
+    "The protocol is untested in-game; no real-game evidence exists yet.",
+    "Lap times are sensitive to driver, traffic, fuel, tire wear, and track evolution; matched conditions are required.",
+    "A single lap is never conclusive; report all valid laps, exclusions, variation, and confidence.",
+    "The 0.05 s practical threshold is provisional and not validated by a driver study."
+  ]
+}
