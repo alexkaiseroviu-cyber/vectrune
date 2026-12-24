@@ -2,7 +2,6 @@
 #include <cassert>
 #include <string>
 #include <vector>
-
 int main() {
     using namespace vectrune;
     Vehicle vehicle;
@@ -27,7 +26,6 @@ int main() {
     catalog.dataset_version = "synthetic-data";
     catalog.vehicles.push_back(vehicle);
     Engine engine(catalog, "synthetic-engine");
-
     auto legacy = engine.resolve_configuration(vehicle.vehicle_id, {});
     assert(legacy.valid);
     assert(!legacy.production_ready);
@@ -42,13 +40,10 @@ int main() {
     auto repeated = engine.resolve_configuration(vehicle.vehicle_id, {}, {evidence});
     assert(repeated.errors == checked.errors);
     assert(repeated.support == checked.support);
-
-    // Empty explicit evidence means use embedded evidence, not fabricate a source.
     auto embedded = engine.resolve_configuration(vehicle.vehicle_id, {}, {});
     assert(embedded.valid);
     assert(!embedded.production_ready);
     assert(embedded.errors == checked.errors);
-
     evidence.schema_version = 99;
     checked = engine.resolve_configuration(vehicle.vehicle_id, {}, {evidence});
     assert(!checked.valid);
@@ -56,7 +51,7 @@ int main() {
     evidence.schema_version = 1;
     vehicle.weight_kg = {1000.0, true, Verification::verified_in_game, Confidence::high};
     evidence.sources[0].status = EvidenceStatus::verified;
-    evidence.sources[0].confidence_level = 2;
+    evidence.sources[0].confidence = Confidence::high;
     evidence.sources[0].reference = "synthetic-only";
     evidence.status = EvidenceStatus::verified;
     evidence.sources[0].unit = "lb";
@@ -69,6 +64,6 @@ int main() {
     evidence.sources[0].unit = "kg";
     report = validate_vehicle_evidence(vehicle, evidence);
     assert(report.structurally_valid());
-    assert(!report.production_ready()); // No independently verified real-world evidence.
+    assert(!report.production_ready());
     return 0;
 }
