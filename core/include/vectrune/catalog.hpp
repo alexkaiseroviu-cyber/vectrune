@@ -146,6 +146,8 @@ struct ConfigurationSnapshot {
     std::string configuration_hash;
 };
 
+struct VehicleEvidence;
+
 class Engine {
 public:
     Engine(Catalog catalog, std::string engine_version);
@@ -156,9 +158,16 @@ public:
                                 const std::vector<std::string>& selected_upgrades,
                                 std::vector<std::string>* errors) const;
 
+    // Legacy structural resolution. Support::full does not certify source provenance.
     ConfigurationSnapshot resolve_configuration(
         const std::string& vehicle_id,
         const std::vector<std::string>& selected_upgrades) const;
+
+    // Evidence-aware resolution. Fail closed when provenance is insufficient.
+    ConfigurationSnapshot resolve_configuration(
+        const std::string& vehicle_id,
+        const std::vector<std::string>& selected_upgrades,
+        const std::vector<VehicleEvidence>& evidence) const;
 
     static std::vector<CalculationAssessment> assess_calculations(
         const ConfigurationSnapshot& snapshot);
