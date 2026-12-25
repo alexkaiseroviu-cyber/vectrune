@@ -1,0 +1,84 @@
+{
+  "record_type": "dataset",
+  "schema_version": 1,
+  "dataset_version": "sha256-3ab4bc443797e3157d5b6bcbd5463f981fe8b967d3415676c9026d785ea66d1f",
+  "content_hash": "3ab4bc443797e3157d5b6bcbd5463f981fe8b967d3415676c9026d785ea66d1f",
+  "records": [
+    {
+      "path": "game_fm2023.json",
+      "record_type": "game",
+      "key": [
+        "game",
+        "FM2023"
+      ],
+      "revision": 1,
+      "sha256": "0b299df68bbb0ebcd68cdfb74414eeff72b7bd2c2c407f9c01ef788fe43fd715"
+    },
+    {
+      "path": "vehicle_2018-honda-civic-type-r.json",
+      "record_type": "vehicle",
+      "key": [
+        "vehicle",
+        "FM2023",
+        "2018-honda-civic-type-r"
+      ],
+      "revision": 1,
+      "sha256": "d0a3cf13ad65eaa48fcc9d2024edd1fc00e6f70e322b8faa2c8f8f08059a885d"
+    },
+    {
+      "path": "vehicle_2020-chevrolet-corvette-stingray-coupe.json",
+      "record_type": "vehicle",
+      "key": [
+        "vehicle",
+        "FM2023",
+        "2020-chevrolet-corvette-stingray-coupe"
+      ],
+      "revision": 1,
+      "sha256": "baf0cfa35276acf7cfc7948a091b0b83707092fa477775ba249a5956acaae634"
+    },
+    {
+      "path": "vehicle_2021-bmw-m4-competition-coup.json",
+      "record_type": "vehicle",
+      "key": [
+        "vehicle",
+        "FM2023",
+        "2021-bmw-m4-competition-coup"
+      ],
+      "revision": 1,
+      "sha256": "1dc1ff2dc8aa3dcdd6802ec4c668e56cc17c4b3574ddebd0aeb8e4c6ae602aed"
+    },
+    {
+      "path": "vehicle_2022-acura-nsx-type-s.json",
+      "record_type": "vehicle",
+      "key": [
+        "vehicle",
+        "FM2023",
+        "2022-acura-nsx-type-s"
+      ],
+      "revision": 1,
+      "sha256": "363a3bfe2a9cfe7566bde59f3cdb04164deb04566d649ee2ca4d439bf6c2479f"
+    },
+    {
+      "path": "vehicle_2022-mazda-mx-5-miata-rf.json",
+      "record_type": "vehicle",
+      "key": [
+        "vehicle",
+        "FM2023",
+        "2022-mazda-mx-5-miata-rf"
+      ],
+      "revision": 1,
+      "sha256": "f7e544bb6814ca714a862b12e779839faae0a02e26fa63fc320230e476e17c14"
+    },
+    {
+      "path": "vehicle_2023-porsche-911-turbo-s.json",
+      "record_type": "vehicle",
+      "key": [
+        "vehicle",
+        "FM2023",
+        "2023-porsche-911-turbo-s"
+      ],
+      "revision": 1,
+      "sha256": "71494ba8ea74d6c09b09809935a9af0614aa13dcbb0bca56e21e8e8970d91d04"
+    }
+  ]
+}

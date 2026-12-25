@@ -40,15 +40,99 @@
     "category": {
       "enum": [
         "engine",
+        "engine_swap",
+        "aspiration",
+        "intake",
+        "exhaust",
+        "fuel_system",
+        "ignition",
+        "displacement",
         "drivetrain",
         "transmission",
-        "tires",
-        "brakes",
-        "suspension",
+        "gearbox",
         "differential",
+        "tires",
+        "tire_width",
+        "wheels",
+        "suspension",
+        "anti_roll_bar",
+        "springs",
+        "damping",
+        "brakes",
+        "weight_reduction",
         "aero",
         "other"
       ]
+    },
+    "compatibility": {
+      "enum": [
+        "unknown",
+        "all_vehicles",
+        "selected_vehicles"
+      ]
+    },
+    "compatible_vehicle_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "unlock_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "power_w": {
+          "$ref": "#/$defs/cell"
+        },
+        "torque_nm": {
+          "$ref": "#/$defs/cell"
+        },
+        "weight_kg": {
+          "$ref": "#/$defs/cell"
+        },
+        "performance_index": {
+          "$ref": "#/$defs/cell"
+        },
+        "drivetrain": {
+          "$ref": "#/$defs/string_cell"
+        },
+        "tuning_parameter_changes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "tuning_range_changes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
     },
     "provenance": {
       "type": "array",
@@ -160,6 +244,33 @@
         },
         "notes": {
           "type": "string"
+        }
+      }
+    },
+    "string_cell": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/provenance"
+          }
         }
       }
     },

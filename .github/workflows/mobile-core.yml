@@ -1,0 +1,69 @@
+name: mobile-core
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ios-device:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record Apple toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-path
+          cmake --version
+      - name: Configure iOS arm64 static core
+        run: >-
+          cmake -S . -B build-ios -G Xcode
+          -DCMAKE_SYSTEM_NAME=iOS
+          -DCMAKE_OSX_SYSROOT=iphoneos
+          -DCMAKE_OSX_ARCHITECTURES=arm64
+          -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0
+          -DCMAKE_XCODE_ATTRIBUTE_CODE_SIGNING_ALLOWED=NO
+          -DVR_IOS=ON
+      - name: Build iOS core
+        run: cmake --build build-ios --config Release --target vectrune_core --parallel 4
+      - name: Verify iOS archive
+        run: |
+          find build-ios -type f -name 'libvectrune_core.a' -print -exec file {} \;
+          test "$(find build-ios -type f -name 'libvectrune_core.a' | wc -l | tr -d ' ')" -ge 1
+
+  android-core:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        abi: [arm64-v8a, x86_64]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select installed Android NDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -n "${ANDROID_NDK_HOME:-}" ] && [ -f "$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" ]; then
+            NDK="$ANDROID_NDK_HOME"
+          elif [ -n "${ANDROID_HOME:-}" ] && [ -d "$ANDROID_HOME/ndk" ]; then
+            NDK="$(find "$ANDROID_HOME/ndk" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          else
+            echo 'Android NDK unavailable on runner' >&2
+            exit 1
+          fi
+          test -f "$NDK/build/cmake/android.toolchain.cmake"
+          echo "NDK=$NDK" >> "$GITHUB_ENV"
+          cat "$NDK/source.properties"
+      - name: Configure Android static core
+        run: >-
+          cmake -S . -B build-android
+          -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake"
+          -DANDROID_ABI=${{ matrix.abi }}
+          -DANDROID_PLATFORM=android-24
+          -DCMAKE_BUILD_TYPE=Release
+          -DVR_ANDROID=ON
+      - name: Build Android core
+        run: cmake --build build-android --target vectrune_core --parallel 4
+      - name: Verify Android archive
+        run: |
+          test -s build-android/libvectrune_core.a
+          file build-android/libvectrune_core.a

@@ -40,13 +40,55 @@
       "minLength": 1
     },
     "min": {
-      "type": "number"
+      "type": [
+        "number",
+        "null"
+      ]
     },
     "max": {
-      "type": "number"
+      "type": [
+        "number",
+        "null"
+      ]
     },
     "step": {
-      "type": "number"
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "range_known": {
+      "type": "boolean"
+    },
+    "default_value": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "default_known": {
+      "type": "boolean"
+    },
+    "compatibility": {
+      "enum": [
+        "unknown",
+        "all_vehicles",
+        "selected_vehicles"
+      ]
+    },
+    "compatible_vehicle_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "required_upgrades": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
     },
     "provenance": {
       "type": "array",

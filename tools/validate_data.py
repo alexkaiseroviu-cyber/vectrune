@@ -20,6 +20,15 @@ Rule IDs:
   RNG-003     range step larger than span
   DUP-001     duplicate record key
   REF-001     record references an unknown game_id
+  REF-002     vehicle references an unknown upgrade_id
+  REF-003     upgrade references an unknown compatible vehicle_id
+  REF-004     upgrade references an unknown dependency or conflict
+  REF-005     upgrade references an unknown unlock requirement
+  REF-006     range references an unknown required upgrade
+  REF-007     range references an unknown compatible vehicle_id
+  RNG-004     known range does not have numeric min/max/step
+  VER-001     dataset manifest version does not match the expected version
+  VER-002     dataset content does not match the stored manifest hash
 """
 import argparse
 import json
@@ -114,41 +123,79 @@ def validate_paths(paths, ship=False):
             _check_provenance(issues, path, cpath, cell.get("provenance", []), value_present, ship)
 
     # Cross-record rules.
-    game_ids = {d["game_id"] for _, d in records if d.get("record_type") == "game"}
+    game_ids = {d.get("game_id") for _, d in records if d.get("record_type") == "game"}
+    vehicle_ids = {
+        (d.get("game_id"), d.get("vehicle_id"))
+        for _, d in records if d.get("record_type") == "vehicle"
+    }
+    upgrade_ids = {
+        (d.get("game_id"), d.get("upgrade_id"))
+        for _, d in records if d.get("record_type") == "upgrade"
+    }
     seen = {}
     for path, doc in records:
         rtype = doc.get("record_type")
+        game_id = doc.get("game_id")
         if rtype == "game":
-            key = ("game", doc["game_id"])
+            key = ("game", game_id)
         elif rtype == "vehicle":
-            key = ("vehicle", doc["game_id"], doc["vehicle_id"])
+            key = ("vehicle", game_id, doc.get("vehicle_id"))
         elif rtype == "upgrade":
-            key = ("upgrade", doc["game_id"], doc["upgrade_id"])
+            key = ("upgrade", game_id, doc.get("upgrade_id"))
         elif rtype == "rule":
-            key = ("rule", doc["game_id"], doc["rule_id"])
+            key = ("rule", game_id, doc.get("rule_id"))
         elif rtype == "range":
-            key = ("range", doc["game_id"], doc["control_id"])
+            key = ("range", game_id, doc.get("control_id"))
         else:
             continue
         if key in seen:
             issues.append(_issue("DUP-001", path, "", f"duplicate of {seen[key]} ({key})"))
         else:
             seen[key] = str(path)
-        if "game_id" in doc and doc["game_id"] not in game_ids and rtype != "game":
-            issues.append(_issue("REF-001", path, "game_id", f"unknown game_id {doc['game_id']!r}"))
-        if rtype == "range":
+        if game_id is not None and game_id not in game_ids and rtype != "game":
+            issues.append(_issue("REF-001", path, "game_id", f"unknown game_id {game_id!r}"))
+
+        if rtype == "vehicle":
+            for upgrade_id in doc.get("upgrades", []):
+                if (game_id, upgrade_id) not in upgrade_ids:
+                    issues.append(_issue("REF-002", path, "upgrades", f"unknown upgrade_id {upgrade_id!r}"))
+        elif rtype == "upgrade":
+            for vehicle_id in doc.get("compatible_vehicle_ids", []):
+                if (game_id, vehicle_id) not in vehicle_ids:
+                    issues.append(_issue("REF-003", path, "compatible_vehicle_ids", f"unknown vehicle_id {vehicle_id!r}"))
+            for field in ("dependencies", "conflicts"):
+                for upgrade_id in doc.get(field, []):
+                    if (game_id, upgrade_id) not in upgrade_ids:
+                        issues.append(_issue("REF-004", path, field, f"unknown upgrade_id {upgrade_id!r}"))
+            for requirement in doc.get("unlock_requirements", []):
+                if requirement.startswith("upgrade:") and (game_id, requirement.split(":", 1)[1]) not in upgrade_ids:
+                    issues.append(_issue("REF-005", path, "unlock_requirements", f"unknown upgrade_id {requirement!r}"))
+        elif rtype == "range":
+            for upgrade_id in doc.get("required_upgrades", []):
+                if (game_id, upgrade_id) not in upgrade_ids:
+                    issues.append(_issue("REF-006", path, "required_upgrades", f"unknown upgrade_id {upgrade_id!r}"))
+            for vehicle_id in doc.get("compatible_vehicle_ids", []):
+                if (game_id, vehicle_id) not in vehicle_ids:
+                    issues.append(_issue("REF-007", path, "compatible_vehicle_ids", f"unknown vehicle_id {vehicle_id!r}"))
             lo, hi, step = doc.get("min"), doc.get("max"), doc.get("step")
-            if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) and lo >= hi:
+            numeric = lambda value: isinstance(value, (int, float)) and not isinstance(value, bool)
+            if doc.get("range_known", True) and not all(numeric(value) for value in (lo, hi, step)):
+                issues.append(_issue("RNG-004", path, "range", "known ranges require numeric min, max, and step"))
+            if numeric(lo) and numeric(hi) and lo >= hi:
                 issues.append(_issue("RNG-001", path, "min/max", f"min {lo} >= max {hi}"))
-            if isinstance(step, (int, float)) and step <= 0:
+            if numeric(step) and step <= 0:
                 issues.append(_issue("RNG-002", path, "step", f"step {step} must be > 0"))
-            elif isinstance(step, (int, float)) and isinstance(lo, (int, float)) and isinstance(hi, (int, float)) and lo < hi and step > hi - lo:
+            elif numeric(step) and numeric(lo) and numeric(hi) and lo < hi and step > hi - lo:
                 issues.append(_issue("RNG-003", path, "step", f"step {step} exceeds span {hi - lo}"))
     return issues
 
 
 def validate_dir(directory, ship=False):
-    return validate_paths(sorted(pathlib.Path(directory).rglob("*.json")), ship=ship)
+    paths = [
+        path for path in sorted(pathlib.Path(directory).rglob("*.json"))
+        if path.name not in {"MANIFEST.json", "dataset-manifest.json"}
+    ]
+    return validate_paths(paths, ship=ship)
 
 
 def main(argv=None):

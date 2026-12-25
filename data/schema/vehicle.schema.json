@@ -82,6 +82,78 @@
         }
       }
     },
+    "engine_type": {
+      "$ref": "#/$defs/string_cell"
+    },
+    "displacement_l": {
+      "$ref": "#/$defs/cell"
+    },
+    "aspiration": {
+      "$ref": "#/$defs/string_cell"
+    },
+    "torque_nm": {
+      "$ref": "#/$defs/cell"
+    },
+    "redline_rpm": {
+      "$ref": "#/$defs/cell"
+    },
+    "wheelbase_m": {
+      "$ref": "#/$defs/cell"
+    },
+    "front_track_m": {
+      "$ref": "#/$defs/cell"
+    },
+    "rear_track_m": {
+      "$ref": "#/$defs/cell"
+    },
+    "tire_diameter_m": {
+      "$ref": "#/$defs/cell"
+    },
+    "final_drive_ratio": {
+      "$ref": "#/$defs/cell"
+    },
+    "front_tire_size": {
+      "$ref": "#/$defs/string_cell"
+    },
+    "rear_tire_size": {
+      "$ref": "#/$defs/string_cell"
+    },
+    "front_tire_compound": {
+      "$ref": "#/$defs/string_cell"
+    },
+    "rear_tire_compound": {
+      "$ref": "#/$defs/string_cell"
+    },
+    "gear_count": {
+      "$ref": "#/$defs/cell"
+    },
+    "gear_ratios": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/cell"
+      }
+    },
+    "gearbox": {
+      "$ref": "#/$defs/string_cell"
+    },
+    "differential": {
+      "$ref": "#/$defs/string_cell"
+    },
+    "suspension": {
+      "$ref": "#/$defs/string_cell"
+    },
+    "brakes": {
+      "$ref": "#/$defs/string_cell"
+    },
+    "aero": {
+      "$ref": "#/$defs/string_cell"
+    },
+    "power_curve": {
+      "$ref": "#/$defs/curve"
+    },
+    "torque_curve": {
+      "$ref": "#/$defs/curve"
+    },
     "upgrades": {
       "type": "array",
       "items": {
@@ -192,6 +264,52 @@
         },
         "notes": {
           "type": "string"
+        }
+      }
+    },
+    "string_cell": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/provenance"
+          }
+        }
+      }
+    },
+    "curve": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rpm",
+          "value"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "rpm": {
+            "type": "number"
+          },
+          "value": {
+            "$ref": "#/$defs/cell"
+          }
         }
       }
     },

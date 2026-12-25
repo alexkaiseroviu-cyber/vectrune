@@ -1,6 +1,16 @@
 # Phase 3: Data Pilot and Baseline Model (P3 + P5)
 
-Status: BLOCKED ON OWNER INPUT. Nothing in this phase has been executed.
+Status: **INFRASTRUCTURE IMPLEMENTED; VERIFIED DATA AND IN-GAME VALIDATION REMAIN BLOCKED ON OWNER INPUT.**
+
+The catalog, configuration resolver, parameter metadata, physics-estimate gates, validation/calibration models, dataset manifests, and tests are implemented. No verified Forza records or real-game results have been added. The owner actions below are still required before ship mode or performance claims.
+
+## Implemented infrastructure
+
+- `core/include/vectrune/catalog.hpp` and `core/src/catalog.cpp`: vehicle/upgrade/parameter models, compatibility validation, derived configurations, missing-data assessments, and deterministic configuration hashes.
+- `core/include/vectrune/calculations.hpp`: gated static axle-load, brake-bias, and gearing physics estimates.
+- `core/include/vectrune/validation.hpp`: real-game test records, tune comparison, and calibration record validation.
+- `tools/dataset.py`: deterministic dataset manifests, import/export, and field-level completeness reports.
+- `docs/phase-3/data-gap-report.md`: exact audit findings and remaining data gaps.
 
 Phase 3 cannot produce verified records without in-game observations. Everything below is either a template you fill in or work that depends on it.
 
@@ -29,7 +39,7 @@ Status: STRUCTURE ONLY. Implemented and tested, but every coefficient is a PLACE
 - `vr_baseline_tune_generate(build, calib, ...)`: outputs normalized axle shares and locks per control. Front share follows the static front-axle load fraction, trimmed by the calibration bias, clamped to [0.02, 0.98]. Front + rear shares sum to 1.
 - Absolute game settings (PSI, degrees, lb/in, ...) are deliberately NOT produced. They are gated on the P3 data pilot, which supplies verified ranges and units per control.
 
-Tests: 379 checks total (Release and ASan+UBSan), including every value carrying a reason, provenance, and confidence; pair sums; weight-distribution response; 500-run determinism.
+Tests: 379 core checks plus 111 catalog/validation checks pass in Release and ASan+UBSan; 17 Python tests pass. The core checks include every value carrying a reason, provenance, and confidence; pair sums; weight-distribution response; and 500-run determinism.
 
 ## Defect found by the sanitizer build (fixed)
 

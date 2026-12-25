@@ -1,0 +1,31 @@
+{
+  "data_out": {
+    "avoid_port_range": [
+      5200,
+      5300
+    ],
+    "packet_sizes_bytes": [
+      324
+    ]
+  },
+  "game_id": "FM2023",
+  "provenance": [
+    {
+      "confidence": "low",
+      "game_id": "FM2023",
+      "game_version": "community-modelexport-unknown-build",
+      "notes": "Game record for community pilot. Data Out sizes from official support documentation; vehicle records remain community_unverified.",
+      "recorded_by": "AmiralPatate/FM23Data",
+      "revision": 1,
+      "second_check": null,
+      "source_date": "2026-12-22",
+      "source_id": "SRC-FM23DATA-MODELEXPORT",
+      "source_type": "community_submission",
+      "verification_status": "community_unverified"
+    }
+  ],
+  "record_type": "game",
+  "revision": 1,
+  "schema_version": 1,
+  "title": "Forza Motorsport (2023) \u2014 community pilot only"
+}

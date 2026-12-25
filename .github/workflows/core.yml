@@ -11,8 +11,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install jsonschema==4.26.0
-      - run: python3 tools/tests/test_validate_data.py
+      - run: python3 -m unittest discover -s tools/tests -v
       - run: python3 tools/validate_data.py data/fixtures/valid
+      - run: python3 tools/dataset.py data/fixtures/valid
   core-release:
     runs-on: ubuntu-latest
     steps:

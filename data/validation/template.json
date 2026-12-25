@@ -1,0 +1,17 @@
+{
+  "record_type": "validation_session",
+  "test_id": "FILL",
+  "game_id": "FM2023",
+  "game_version": null,
+  "vehicle_id": "FILL",
+  "engine_version": null,
+  "installed_upgrades": [],
+  "objective": "circuit",
+  "track_or_location": null,
+  "baseline_observed": false,
+  "proposed_applied": false,
+  "result_improved": null,
+  "status": "awaiting_session",
+  "verification": "unknown",
+  "notes": "Fill only from a real session. Do not estimate. result_improved stays null until both baseline and proposed were observed with other variables held."
+}
